@@ -1,0 +1,53 @@
+/* Serotonin Centers — corners, shadows, motion, and the signature hexagon geometry.
+   The brand is square-cornered and shadowless: shape comes from the hexagon, depth from
+   the black→gold gradient. Radii are 0 everywhere (tokens.json "radius"). */
+:root{
+  --radius-none:0;
+  --radius-button:0;
+  --radius-card:0;
+  --radius-pill:999px;          /* ONLY for the retired-coupon shape; avoid in new work */
+
+  /* Print-derived surfaces are flat. These two exist for on-screen UI only. */
+  --shadow-none:none;
+  --shadow-card:0 1px 0 rgba(0,0,0,.08);
+  --shadow-lift:0 8px 32px rgba(0,0,0,.14);
+  --shadow-inset-hairline:inset 0 0 0 1px var(--gold-primary); /* @kind shadow */
+
+  /* Borders */
+  --border-hairline-gold:1px solid #B69141; /* @kind other */
+  --border-hairline-gold-deep:1px solid #856C3B; /* @kind other */
+  --border-hairline-grey:1px solid #E5E4E4; /* @kind other */
+  --border-medium-gold:2px solid #B69141; /* @kind other */
+
+  /* Protection: photo grounds get a black scrim, never a blurred capsule */
+  --scrim-bottom:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.72) 100%); /* @kind other */
+  --scrim-left:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,0) 62%); /* @kind other */
+  --scrim-flat:rgba(0,0,0,.55); /* @kind color */
+
+  /* Signature hexagon (tokens.json component.hexPhoto) */
+  --hex-clip:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0% 50%); /* @kind other */
+  --hex-clip-flat:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%); /* @kind other */
+  --hex-outline:2px solid #B69141; /* @kind other */
+  --hex-ratio:0.866; /* @kind other */            /* pointy-top hexagon width:height */
+
+  /* Grounds — real files, never hand-rolled (DESIGN.md §5.2) */
+  --pattern-hex-light:url("../assets/patterns/hex-emboss-light.png"); /* @kind other */
+  --pattern-hex-light-soft:url("../assets/patterns/hex-emboss-light-soft.png"); /* @kind other */
+  --pattern-hex-dark:url("../assets/patterns/hex-tile-dark.png"); /* @kind other */
+
+  /* Motion — quiet. Fades and short slides only; nothing bounces, nothing springs. */
+  --ease-standard:cubic-bezier(.4,0,.2,1); /* @kind other */
+  --ease-out:cubic-bezier(0,0,.2,1); /* @kind other */
+  --dur-fast:120ms; /* @kind other */
+  --dur-base:200ms; /* @kind other */
+  --dur-slow:400ms; /* @kind other */
+  --dur-reveal:700ms; /* @kind other */
+
+  /* Interaction states */
+  --hover-gold:#DFBA6C;         /* gold lightens on hover */
+  --hover-black:#1A1A1A;        /* black lifts one step */
+  --press-opacity:.82; /* @kind other */
+  --press-scale:0.99; /* @kind other */
+  --focus-ring:0 0 0 2px #FFFFFF,0 0 0 4px #B69141; /* @kind shadow */
+  --disabled-opacity:.38; /* @kind other */
+}

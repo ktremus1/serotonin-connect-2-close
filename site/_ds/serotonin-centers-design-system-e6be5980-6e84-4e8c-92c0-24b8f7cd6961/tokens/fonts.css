@@ -1,0 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Tenor+Sans&display=swap");
+
+/* SELF-HOSTED GOTHAM — the real brand face, supplied September 2026.
+   Files live in assets/fonts/. Weight mapping follows Hoefler&Co's Gotham family:
+     Thin 100 · XLight 200 · Light 300 · Book 400 · Medium 500 · Bold 700 · Black 800 · Ultra 900
+   Only the italics supplied are declared (Thin, XLight, Book, Ultra) — Gotham Light Italic,
+   Medium Italic, Bold Italic and Black Italic were NOT provided, and Gotham Ultra roman was not
+   provided either (only its italic). Nothing in this brand needs them; request them if that changes.
+   The CDN @import above no longer serves Gotham OR Brotherland — both are self-hosted. It remains for:
+     Tenor Sans + Jost — the DESIGN.md §3.2 sanctioned public-web substitution (both OFL)
+     Montserrat        — the §3.2 email fallback, where Gotham cannot be embedded
+   §3.2 still requires self-hosting those three before any public web surface ships. */
+
+@font-face{font-family:"Gotham";font-style:normal;font-weight:100;font-display:swap;src:url("../assets/fonts/Gotham-Thin.otf") format("opentype")}
+@font-face{font-family:"Gotham";font-style:italic;font-weight:100;font-display:swap;src:url("../assets/fonts/Gotham-ThinItalic.otf") format("opentype")}
+@font-face{font-family:"Gotham";font-style:normal;font-weight:200;font-display:swap;src:url("../assets/fonts/Gotham-XLight.otf") format("opentype")}
+@font-face{font-family:"Gotham";font-style:italic;font-weight:200;font-display:swap;src:url("../assets/fonts/Gotham-XLightItalic.otf") format("opentype")}
+@font-face{font-family:"Gotham";font-style:normal;font-weight:300;font-display:swap;src:url("../assets/fonts/Gotham-Light.otf") format("opentype")}
+@font-face{font-family:"Gotham";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/Gotham-Book.otf") format("opentype")}
+@font-face{font-family:"Gotham";font-style:italic;font-weight:400;font-display:swap;src:url("../assets/fonts/Gotham-BookItalic.otf") format("opentype")}
+@font-face{font-family:"Gotham";font-style:normal;font-weight:500;font-display:swap;src:url("../assets/fonts/Gotham-Medium.otf") format("opentype")}
+@font-face{font-family:"Gotham";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fonts/Gotham-Bold.otf") format("opentype")}
+@font-face{font-family:"Gotham";font-style:normal;font-weight:800;font-display:swap;src:url("../assets/fonts/Gotham-Black.otf") format("opentype")}
+@font-face{font-family:"Gotham";font-style:italic;font-weight:900;font-display:swap;src:url("../assets/fonts/Gotham-UltraItalic.otf") format("opentype")}
+
+/* BROTHERLAND SIGNATURE — the real accent script, supplied September 2026 and self-hosted.
+   Only the Bold cut exists; it is mapped to 400 so --font-script needs no weight declaration
+   (the brand never sets this face at two weights, and 700 is aliased to the same file so a
+   stray font-weight:bold cannot trigger a synthetic double-bolding of an already-bold script). */
+@font-face{font-family:"Brotherland";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/BrotherlandSignature-Bold.otf") format("opentype")}
+@font-face{font-family:"Brotherland";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fonts/BrotherlandSignature-Bold.otf") format("opentype")}

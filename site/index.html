@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/serotonin-centers-design-system-e6be5980-6e84-4e8c-92c0-24b8f7cd6961/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/serotonin-centers-design-system-e6be5980-6e84-4e8c-92c0-24b8f7cd6961/tokens/colors.css">
+<link rel="stylesheet" href="_ds/serotonin-centers-design-system-e6be5980-6e84-4e8c-92c0-24b8f7cd6961/tokens/typography.css">
+<link rel="stylesheet" href="_ds/serotonin-centers-design-system-e6be5980-6e84-4e8c-92c0-24b8f7cd6961/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/serotonin-centers-design-system-e6be5980-6e84-4e8c-92c0-24b8f7cd6961/tokens/effects.css">
+<link rel="stylesheet" href="_ds/serotonin-centers-design-system-e6be5980-6e84-4e8c-92c0-24b8f7cd6961/tokens/semantic.css">
+<link rel="stylesheet" href="_ds/serotonin-centers-design-system-e6be5980-6e84-4e8c-92c0-24b8f7cd6961/styles.css">
+<script src="_ds/serotonin-centers-design-system-e6be5980-6e84-4e8c-92c0-24b8f7cd6961/_ds_bundle.js"></script>
+<script src="outreach-kit-data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+body{margin:0;background:#E5E4E4;color:#000;font-family:"Gotham","Jost","Montserrat",Arial,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+a{color:#856C3B;text-decoration:none}a:hover{color:#B69141;text-decoration:underline}
+input,select,textarea{font-family:inherit;font-size:13px;color:#000;background:#fff;border:1px solid #C9C7C4;padding:9px 11px;width:100%;box-sizing:border-box;border-radius:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #B69141;outline-offset:-1px}
+textarea{resize:vertical;line-height:1.5}
+input[type=checkbox],input[type=radio]{width:16px;height:16px;accent-color:#856C3B;padding:0;margin:0}
+input[type=range]{padding:0;border:none;background:transparent;accent-color:#856C3B}
+label{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#856C3B;font-weight:700;margin:0 0 5px}
+button{font-family:inherit}
+</style>
+</helmet>
+
+<div style="display:flex;align-items:flex-start;min-height:100vh">
+
+<!-- SIDEBAR -->
+<div data-screen-label="Sidebar" style="width:296px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;background:#000;color:#fff;padding:26px 22px 18px;box-sizing:border-box;display:flex;flex-direction:column">
+  <img src="assets/logo-horizontal-reverse.png" alt="SEROTONIN®" style="height:30px;width:auto;display:block;align-self:flex-start">
+  <div style="font-weight:300;font-size:19px;letter-spacing:.1em;text-transform:uppercase;margin-top:18px;color:#DFBA6C;line-height:1.2">Connect2Close</div>
+  <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-top:4px">Community Outreach Kit</div>
+  <div style="font-size:11px;color:rgba(255,255,255,.6);margin-top:6px;line-height:1.5">11 playbooks + custom · every piece merged for your center</div>
+
+  <div style="margin-top:22px"><label style="color:#DFBA6C">Your center</label>
+    <select value="{{ centerId }}" onChange="{{ selectCenter }}" style="background:#1A1A1A;color:#fff;border-color:#4a443a">
+      <option value="">Choose your center…</option>
+      <sc-for list="{{ centers }}" as="c" hint-placeholder-count="3"><option value="{{ c.id }}">{{ c.name }}</option></sc-for>
+    </select>
+  </div>
+  <div style="margin-top:12px"><label style="color:#DFBA6C">Outreach type</label>
+    <select value="{{ tplId }}" onChange="{{ selectTpl }}" style="background:#1A1A1A;color:#fff;border-color:#4a443a">
+      <option value="">Browse the gallery…</option>
+      <sc-for list="{{ templates }}" as="t" hint-placeholder-count="4"><option value="{{ t.id }}">{{ t.n }} · {{ t.name }}</option></sc-for>
+    </select>
+  </div>
+
+  <div style="margin-top:20px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;display:flex;flex-direction:column;gap:1px">
+    <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="9">
+      <a href="{{ n.href }}" onClick="{{ goKit }}" style="display:flex;gap:10px;align-items:baseline;padding:6px 8px;color:{{ n.color }};font-size:12.5px;opacity:{{ n.op }}" style-hover="background:rgba(223,186,108,.12);color:#fff;text-decoration:none"><span style="font-size:10px;color:#B69141;letter-spacing:.1em;font-weight:700">{{ n.no }}</span>{{ n.label }}<span style="margin-left:auto;font-size:9px;letter-spacing:.14em;color:#DFBA6C">{{ n.flag }}</span></a>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:auto;padding-top:18px;font-size:10.5px;color:rgba(255,255,255,.5);line-height:1.55">Everything saves. Nothing prints without the GHL QR code. Templates and layouts are corporate-approved — your date, offer, partner and photo are yours to set.<br><br><span style="letter-spacing:.14em;text-transform:uppercase">Kit v0.1 · 15 centers · 12 templates</span></div>
+</div>
+
+<!-- MAIN -->
+<div style="flex:1;min-width:320px;box-sizing:border-box">
+
+<!-- TABS -->
+<div data-screen-label="Tabs" style="position:sticky;top:0;z-index:20;background:#E5E4E4;border-bottom:1px solid rgba(0,0,0,.14);padding:0 34px;display:flex;align-items:center;gap:0;flex-wrap:wrap">
+  <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+    <button onClick="{{ setTab }}" data-v="{{ t.id }}" style="border:none;background:transparent;color:{{ t.color }};font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:16px 16px 13px;cursor:pointer;border-bottom:3px solid {{ t.line }}" style-hover="color:#000">{{ t.label }}</button>
+  </sc-for>
+  <div style="margin-left:auto;display:flex;gap:14px;align-items:center;font-size:11px;color:#6b665e">
+    <span>{{ centerLabel }}</span>
+    <sc-if value="{{ exporting }}" hint-placeholder-val="{{ false }}"><span style="color:#856C3B;font-weight:700;letter-spacing:.08em">{{ exportingLabel }}</span></sc-if>
+    <button onClick="{{ exportSave }}" style="border:1px solid #000;background:#fff;color:#000;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:7px 11px;cursor:pointer" style-hover="background:#F6EDDC">⬇ Export save file</button>
+    <label style="color:#856C3B;font-size:11px;cursor:pointer;margin:0;text-transform:none;letter-spacing:0;font-weight:400">⬆ Restore<input type="file" accept="application/json,.json" onChange="{{ restoreSave }}" style="display:none"></label>
+  </div>
+</div>
+
+<div style="padding:0 34px 80px">
+
+<!-- ================= OUTREACH KIT ================= -->
+<sc-if value="{{ tabKit }}" hint-placeholder-val="{{ true }}">
+
+<sc-if value="{{ savePrompt }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:24px">
+  <div style="background:#fff;max-width:460px;width:100%;padding:28px 30px;border-top:4px solid #B69141">
+    <div style="font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#856C3B;font-weight:700">Before you leave</div>
+    <div style="font-weight:300;font-size:22px;letter-spacing:.06em;text-transform:uppercase;margin-top:8px;line-height:1.2">Save this outreach kit?</div>
+    <div style="font-size:13px;line-height:1.55;margin-top:10px;color:#6b665e">Saved kits appear under Saved Templates so you can reopen or duplicate them later. Unsaved changes are lost.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px">
+      <div><label>Center</label><input value="{{ spCenter }}" onInput="{{ onSpCenter }}" placeholder="Your center"></div>
+      <div><label>Event / template name</label><input value="{{ spEvent }}" onInput="{{ onSpEvent }}" placeholder="e.g. Crunch Fitness Sept"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
+      <button onClick="{{ spSave }}" style="border:1px solid #000;background:#000;color:#fff;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:11px 16px;cursor:pointer;font-weight:700" style-hover="background:#1A1A1A">Save &amp; exit</button>
+      <button onClick="{{ spDiscard }}" style="border:1px solid #000;background:#fff;color:#000;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:11px 16px;cursor:pointer" style-hover="background:#F6EDDC">Exit without saving</button>
+      <button onClick="{{ spCancel }}" style="border:none;background:none;color:#856C3B;font-size:11.5px;letter-spacing:.08em;padding:11px 8px;cursor:pointer">Keep editing</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ viewingSaved }}" hint-placeholder-val="{{ false }}">
+<div style="position:sticky;top:0;z-index:20;background:#000;color:#fff;padding:12px 18px;margin-top:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-left:4px solid #B69141">
+  <div style="flex:1;min-width:240px;font-size:12.5px;line-height:1.5"><span style="font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#DFBA6C;font-weight:700;display:block;margin-bottom:2px">{{ savedBannerKicker }}</span><b>{{ savedName }}</b> · saved by {{ savedBy }}. {{ savedBannerNote }}</div>
+  <sc-if value="{{ savedLocked }}" hint-placeholder-val="{{ false }}"><button onClick="{{ duplicateSaved }}" style="border:1px solid #DFBA6C;background:#DFBA6C;color:#000;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;cursor:pointer;font-weight:700" style-hover="background:#fff;border-color:#fff">Duplicate to {{ c.loc }}</button></sc-if>
+  <button onClick="{{ exitSaved }}" style="border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;cursor:pointer" style-hover="border-color:#fff">Exit template</button>
+</div>
+<sc-if value="{{ savedModal }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:24px">
+  <div style="background:#fff;max-width:460px;width:100%;padding:28px 30px;border-top:4px solid #B69141">
+    <div style="font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#856C3B;font-weight:700">Saved template</div>
+    <div style="font-weight:300;font-size:22px;letter-spacing:.06em;text-transform:uppercase;margin-top:8px;line-height:1.2">You are viewing a saved template</div>
+    <div style="font-size:13.5px;line-height:1.55;margin-top:12px;color:#000"><b>{{ savedName }}</b> belongs to <b>{{ savedBy }}</b>. It opens read-only. If this is not your center, select <b>Duplicate</b> and build your own version — the original stays untouched.</div>
+    <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
+      <button onClick="{{ duplicateSaved }}" style="border:1px solid #000;background:#000;color:#fff;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:11px 16px;cursor:pointer;font-weight:700" style-hover="background:#1A1A1A">Duplicate to {{ c.loc }}</button>
+      <button onClick="{{ viewSavedOnly }}" style="border:1px solid #000;background:#fff;color:#000;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:11px 16px;cursor:pointer" style-hover="background:#F6EDDC">View only</button>
+      <button onClick="{{ exitSaved }}" style="border:none;background:none;color:#856C3B;font-size:11.5px;letter-spacing:.08em;padding:11px 8px;cursor:pointer">Exit</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+</sc-if>
+
+<div style="position:relative">
+<sc-if value="{{ savedLocked }}" hint-placeholder-val="{{ false }}"><div onClick="{{ lockedTap }}" title="Read-only — duplicate to edit" style="position:absolute;inset:0;z-index:10;cursor:not-allowed;background:rgba(251,250,247,.35)"></div></sc-if>
+
+<!-- 00 GALLERY -->
+<div id="sec-00" data-screen-label="00 Pick your outreach type" style="padding-top:30px">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:18px;border-bottom:2px solid #000;padding-bottom:12px;flex-wrap:wrap">
+    <div>
+      <div style="font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#856C3B;font-weight:700">00 · Pick your outreach type</div>
+      <div style="font-weight:300;font-size:27px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px">Where are you going{{ gallerySuffix }}</div>
+    </div>
+    <div style="font-size:12.5px;color:#6b665e;max-width:420px;line-height:1.5">Eleven partner playbooks plus Custom. Pick one — the hero library, suggested offers, urgency and door script load with it.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px;margin-top:18px">
+    <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="12">
+      <div onClick="{{ pickCard }}" data-v="{{ g.id }}" style="background:#fff;border:{{ g.borderW }} solid {{ g.border }};cursor:pointer;display:flex;flex-direction:column;opacity:{{ g.op }};transition:opacity .2s" style-hover="opacity:1;border-color:#B69141">
+        <div style="height:104px;background-color:#C9C7C4;background-image:{{ g.thumb }};background-size:cover;background-position:center 30%;position:relative;display:flex;align-items:flex-end;justify-content:flex-end;padding:8px"><span style="background:#000;color:#DFBA6C;font-size:8.5px;letter-spacing:.18em;font-weight:700;padding:4px 7px">{{ g.mode }}</span><div style="position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,#000 0%,#B69141 100%)"></div></div>
+        <div style="padding:11px 13px 13px;flex:1;display:flex;flex-direction:column;pointer-events:none">
+          <div style="font-weight:300;font-size:14px;letter-spacing:.06em;text-transform:uppercase;line-height:1.3">{{ g.name }}</div>
+          <div style="font-size:11.5px;color:#6b665e;margin-top:7px;line-height:1.45;flex:1">{{ g.get }}</div>
+          <div style="font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#856C3B;margin-top:8px;font-weight:700">{{ g.note }}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+
+<sc-if value="{{ hasTpl }}" hint-placeholder-val="{{ true }}">
+
+<div style="display:flex;gap:24px;align-items:flex-start;margin-top:56px;flex-wrap:wrap">
+<div style="flex:1;min-width:320px">
+
+<!-- 01 YOUR CENTER -->
+<div id="sec-01" data-screen-label="01 Your Center">
+  <div style="border-bottom:2px solid #000;padding-bottom:12px">
+    <div style="font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#856C3B;font-weight:700">01 · Your Center</div>
+    <div style="font-weight:300;font-size:27px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px">{{ tpl.name }} — set it up once</div>
+    <div style="font-size:12.5px;color:#6b665e;margin-top:6px;max-width:720px;line-height:1.5">Every field is a merge field — change it and every sign, flyer, card and caption re-renders live. Prints use your <b style="color:#000">Print Ads tracking number</b> so flyer-driven calls attribute to print.</div>
+  </div>
+  <sc-if value="{{ noCenter }}" hint-placeholder-val="{{ false }}"><div style="margin-top:16px;font-size:13px;color:#6b665e;background:#F6EDDC;padding:12px 14px">Pick your center in the sidebar — nothing merges until you do.</div></sc-if>
+  <sc-if value="{{ hasCenter }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;gap:22px;margin-top:20px;flex-wrap:wrap;align-items:flex-start">
+    <div style="flex:1.3;min-width:300px;background:#fff;border:1px solid rgba(0,0,0,.08);padding:18px 20px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#856C3B;font-weight:700">Variable field queue</div><span style="font-size:10.5px;color:#6b665e">Last updated by this center on Sep 2, 2026</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:14px">
+        <div style="grid-column:1/-1"><label>Center display name</label><input value="{{ c.display }}" onInput="{{ noop }}"></div>
+        <div><label>Street + suite</label><input value="{{ c.address }}" onInput="{{ noop }}"></div>
+        <div><label>City, State ZIP</label><input value="{{ c.cityStateZip }}" onInput="{{ noop }}"></div>
+        <div><label>Tracking # (for printed pieces)</label><input value="{{ c.printPhone }}" onInput="{{ noop }}"></div>
+        <div><label>Main phone</label><input value="{{ c.phone }}" onInput="{{ noop }}"></div>
+        <div><label>Email</label><input value="{{ c.email }}" onInput="{{ noop }}"></div>
+        <div><label>Instagram</label><input value="@{{ c.instagram }}" onInput="{{ noop }}"></div>
+        <div><label>Website</label><input value="{{ c.web }}" onInput="{{ noop }}"></div>
+        <div><label>Facebook</label><input value="{{ c.facebook }}" onInput="{{ noop }}"></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:14px;border-top:1px solid rgba(0,0,0,.08);padding-top:12px;flex-wrap:wrap">
+        <x-import component-from-global-scope="SerotoninCentersDesignSystem_e6be59.Button" variant="onLight" size="sm" hint-size="auto,40px">Save to my center</x-import>
+        <span style="font-size:11px;color:#6b665e;line-height:1.45;flex:1;min-width:200px">Writes the override for everyone at {{ c.loc }} — the next person sees the corrected version. Wrong info? <a href="https://serotonincenters.franconnect.net/fc/control/troubleTicketsAdd" target="_blank" rel="noopener" style="color:#856C3B;font-weight:700;text-decoration:underline">Submit a ticket in SeroConnect</a>.</span>
+      </div>
+    </div>
+    <div style="flex:1;min-width:260px;background:#fff;border:1px solid rgba(0,0,0,.08);padding:18px 20px">
+      <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#856C3B;font-weight:700">Amenities at {{ c.loc }}</div>
+      <div style="font-size:11px;color:#6b665e;margin-top:8px;line-height:1.5">Corporate has pre-selected your amenities based on what your location offers. If you do not want to list/promote a service you can uncheck the box here and it will not show up on the marketing pieces.</div>
+      <div style="font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#856C3B;font-weight:700;margin-top:14px">Varies by center</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">
+        <sc-for list="{{ amenities }}" as="a" hint-placeholder-count="4">
+          <label style="display:flex;align-items:center;gap:10px;margin:0;cursor:pointer;font-size:12.5px;letter-spacing:0;text-transform:none;font-weight:400;color:#000;padding:8px 11px;background:#EFEEEE"><input type="checkbox" checked="{{ a.on }}" onChange="{{ toggleAmenity }}" data-k="{{ a.k }}">{{ a.label }}<span style="margin-left:auto;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:{{ a.flagColor }};font-weight:700">{{ a.flag }}</span></label>
+        </sc-for>
+      </div>
+      <div style="font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#856C3B;font-weight:700;margin-top:14px">Every center</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">
+        <sc-for list="{{ coreServices }}" as="a" hint-placeholder-count="10">
+          <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-size:12px;letter-spacing:0;text-transform:none;font-weight:400;color:#000;padding:7px 10px;background:#EFEEEE"><input type="checkbox" checked="{{ a.on }}" onChange="{{ toggleAmenity }}" data-k="{{ a.k }}">{{ a.label }}</label>
+        </sc-for>
+      </div>
+      <div style="font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#856C3B;font-weight:700;margin-top:14px">Your center's additional services</div>
+      <sc-if value="{{ hasCustomServices }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+        <sc-for list="{{ customServices }}" as="cs" hint-placeholder-count="0">
+          <div style="display:flex;align-items:center;gap:10px;font-size:12.5px;padding:8px 11px;background:#EFEEEE"><span style="color:#B69141">✓</span><span style="flex:1">{{ cs.name }}</span><button onClick="{{ removeService }}" data-i="{{ cs.i }}" style="border:none;background:none;color:#856C3B;font-size:11px;cursor:pointer;padding:0">✕ Remove</button></div>
+        </sc-for>
+      </div></sc-if>
+      <div style="display:flex;gap:6px;margin-top:6px"><input value="{{ newService }}" onInput="{{ onNewService }}" onKeyDown="{{ newServiceKey }}" placeholder="e.g. Sculptra, NAD+, CoolTone — press Enter" style="flex:1"><button onClick="{{ addService }}" style="border:1px solid #000;background:#000;color:#fff;font-size:11px;letter-spacing:.08em;padding:0 14px;cursor:pointer;white-space:nowrap" style-hover="background:#1A1A1A">+ Add</button></div>
+      <div style="font-size:10.5px;color:#6b665e;margin-top:6px;line-height:1.45">Add as many as you offer. Added services appear in the services list on your printed flyer and take-one card.</div>
+      <div style="font-size:11px;color:#6b665e;margin-top:12px;line-height:1.5;border-left:2px solid #B69141;padding-left:9px">On every piece, "Body Sculpting" names your device: <b style="color:#000">{{ device }}</b>.{{ ivNote }}{{ hbotNote }}</div>
+    </div>
+  </div>
+  </sc-if>
+</div>
+
+<!-- 02 LEAD CAPTURE -->
+<div id="sec-02" data-screen-label="02 Lead capture" style="margin-top:56px">
+  <div style="border-bottom:2px solid #000;padding-bottom:12px">
+    <div style="font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#856C3B;font-weight:700">02 · Lead capture — GHL link + QR</div>
+    <div style="font-weight:300;font-size:27px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px">Nothing prints without the code</div>
+  </div>
+  <div style="background:#fff;border:1px solid rgba(0,0,0,.08);padding:18px 20px;margin-top:20px;display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start">
+    <div style="flex:1.4;min-width:280px">
+      <label>GHL form link — required</label><input value="{{ f.ghl }}" onInput="{{ onField }}" data-k="ghl" placeholder="https://link.serotonin-antiaging.com/widget/form/…">
+      <div style="font-size:11px;color:#6b665e;margin-top:5px;line-height:1.5">Go to GHL to create your form link and QR code. Never shorten this link. Training on how to do this is in <a href="https://serotonincenters.franconnect.net" target="_blank" rel="noopener" style="color:#856C3B;font-weight:700;text-decoration:underline">SeroConnect</a>.</div>
+    </div>
+    <div style="flex:1;min-width:260px;display:flex;gap:12px;align-items:flex-start;border-left:1px solid rgba(0,0,0,.08);padding-left:22px">
+      <div style="width:84px;height:84px;flex-shrink:0;border:1px solid {{ qrBorder }};background:#fff;display:flex;align-items:center;justify-content:center;font-size:8px;letter-spacing:.12em;text-align:center;color:#6b665e;background-image:{{ qrBg }};background-size:cover">{{ qrLabelBox }}</div>
+      <div style="flex:1">
+        <label style="color:{{ qrLabelColor }}">GHL QR code — required</label>
+        <div style="font-size:11px;color:#6b665e;line-height:1.5">{{ qrNote }}</div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <label style="border:1px solid #000;background:{{ qrBtnBg }};color:{{ qrBtnFg }};font-size:11px;letter-spacing:.08em;padding:7px 10px;cursor:pointer;display:inline-block" style-hover="background:#F6EDDC;color:#000">{{ qrBtnLabel }}<input type="file" accept="image/png,image/jpeg,image/svg+xml" onChange="{{ onQrFile }}" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none"></label>
+          <sc-if value="{{ qrOk }}" hint-placeholder-val="{{ false }}"><button onClick="{{ removeQr }}" style="border:1px solid rgba(0,0,0,.25);background:#fff;color:#6b665e;font-size:11px;letter-spacing:.08em;padding:7px 10px;cursor:pointer" style-hover="border-color:#000;color:#000">✕ Remove</button></sc-if>
+        </div>
+        <div style="font-size:10.5px;color:#6b665e;margin-top:8px;line-height:1.5">Every new outreach event needs its own fresh link and QR — this field clears each time you start a new kit so old codes never print. If you want to save this template for future use or to come back in later to edit, use the save feature.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 OFFER -->
+<div id="sec-03" data-screen-label="03 Your offer" style="margin-top:56px">
+  <div style="border-bottom:2px solid #000;padding-bottom:12px">
+    <div style="font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#856C3B;font-weight:700">03 · Your offer</div>
+    <div style="font-weight:300;font-size:27px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px">Two offers, one reason to act now</div>
+    <div style="font-size:12.5px;color:#6b665e;margin-top:6px;max-width:720px;line-height:1.5">Pre-filled from the {{ tpl.name }} playbook and fully editable. Pick A, B or both — both appear as "Enter to win X · Everyone gets Y".</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px">
+    <div onClick="{{ pickOffer }}" data-v="a" style="background:#fff;border:{{ offerA.bw }} solid {{ offerA.bc }};padding:18px 20px;cursor:pointer">
+      <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#856C3B;font-weight:700">Option A — Enter to win</div><input type="checkbox" checked="{{ offerA.on }}" onChange="{{ pickOffer }}" data-v="a"></div>
+      <div style="font-size:11px;color:#6b665e;margin-top:4px">A raffle or giveaway — drives QR scans.</div>
+      <div style="margin-top:12px"><label>Headline — ≤ 6 words, goes in the badge</label><input value="{{ f.aHead }}" onInput="{{ onField }}" data-k="aHead"></div>
+      <div style="margin-top:10px"><label>Detail line — ≤ 90 characters</label><input value="{{ f.aDetail }}" onInput="{{ onField }}" data-k="aDetail"></div>
+      <div style="margin-top:10px"><label>Value line (optional)</label><input value="{{ f.aValue }}" onInput="{{ onField }}" data-k="aValue" placeholder="$500 value"></div>
+    </div>
+    <div onClick="{{ pickOffer }}" data-v="b" style="background:#fff;border:{{ offerB.bw }} solid {{ offerB.bc }};padding:18px 20px;cursor:pointer">
+      <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#856C3B;font-weight:700">Option B — Everyone gets</div><input type="checkbox" checked="{{ offerB.on }}" onChange="{{ pickOffer }}" data-v="b"></div>
+      <div style="font-size:11px;color:#6b665e;margin-top:4px">A guaranteed offer for every person who scans.</div>
+      <div style="margin-top:12px"><label>Headline — ≤ 6 words, goes in the badge</label><input value="{{ f.bHead }}" onInput="{{ onField }}" data-k="bHead"></div>
+      <div style="margin-top:10px"><label>Detail line — ≤ 90 characters</label><input value="{{ f.bDetail }}" onInput="{{ onField }}" data-k="bDetail"></div>
+      <div style="margin-top:10px"><label>Value line (optional)</label><input value="{{ f.bValue }}" onInput="{{ onField }}" data-k="bValue"></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:16px;margin-top:16px;flex-wrap:wrap;align-items:flex-start">
+    <div style="flex:1.4;min-width:300px;background:#fff;border:1px solid rgba(0,0,0,.08);padding:18px 20px">
+      <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#856C3B;font-weight:700">Urgency line — required</div>
+      <div style="display:flex;flex-direction:column;gap:9px;margin-top:12px">
+        <sc-for list="{{ urgOpts }}" as="u" hint-placeholder-count="3">
+          <label style="display:flex;align-items:center;gap:10px;margin:0;cursor:pointer;font-size:12.5px;letter-spacing:0;text-transform:none;font-weight:400;color:#000;flex-wrap:wrap"><input type="radio" name="urg" checked="{{ u.on }}" onChange="{{ setUrg }}" data-v="{{ u.id }}"><span style="width:150px">{{ u.label }}</span><input type="{{ u.type }}" value="{{ u.val }}" onInput="{{ onField }}" data-k="{{ u.k }}" style="width:{{ u.w }}px" placeholder="{{ u.ph }}"><span style="font-size:11px;color:#856C3B;font-weight:700">→ {{ u.preview }}</span></label>
+        </sc-for>
+      </div>
+      <div style="font-size:11px;color:#6b665e;margin-top:12px;line-height:1.5;border-top:1px solid rgba(0,0,0,.08);padding-top:10px">Every offer needs a reason to act now. Change the offer monthly so there's always a reason to come back.</div>
+    </div>
+    <div style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:12px">
+      <div style="background:#fff;border:1px solid rgba(0,0,0,.08);padding:16px 20px">
+        <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#856C3B;font-weight:700">Legal line — locked, always printed</div>
+        <div style="font-size:11.5px;color:#6b665e;margin-top:8px;line-height:1.5;background:#EFEEEE;padding:9px 11px">{{ legal }}</div>
+      </div>
+      <div style="background:#F6EDDC;padding:14px 16px;font-size:11.5px;line-height:1.55;color:#000">
+        <b>Guardrails.</b> Packages are already discounted — never take more than 10% off a package. Never print an expiration date on Complimentary Cards — write it by hand, always under two weeks.
+        <sc-if value="{{ pkgWarn }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;color:#8a3419;font-weight:700">An offer names a package with more than 10% off — check it before you print.</div></sc-if>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 04 PARTNER -->
+<div id="sec-04" data-screen-label="04 Partner / host business" style="margin-top:56px">
+  <div style="border-bottom:2px solid #000;padding-bottom:12px">
+    <div style="font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#856C3B;font-weight:700">04 · Partner / host business</div>
+    <div style="font-weight:300;font-size:27px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px">Where are you going?</div>
+  </div>
+  <div style="display:flex;gap:16px;margin-top:20px;flex-wrap:wrap;align-items:flex-start">
+    <div style="flex:1;min-width:300px;background:#fff;border:1px solid rgba(0,0,0,.08);padding:18px 20px">
+      <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#856C3B;font-weight:700">Partner lock-up</div>
+      <div style="margin-top:12px"><label>Business name — renders in small caps if there's no logo</label><input value="{{ f.partnerName }}" onInput="{{ onField }}" data-k="partnerName" placeholder="Crunch Fitness"></div>
+      <div style="display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap">
+        <div style="width:120px;height:64px;border:1px solid rgba(0,0,0,.14);background:{{ logoPreviewBg }};display:flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:{{ logoPreviewFg }};text-align:center;padding:6px;box-sizing:border-box">{{ logoPreviewText }}</div>
+        <div style="flex:1;min-width:180px">
+          <button onClick="{{ toggleLogo }}" style="border:1px solid #000;background:#fff;color:#000;font-size:11px;letter-spacing:.08em;padding:7px 10px;cursor:pointer" style-hover="background:#F6EDDC">{{ logoBtnLabel }}</button>
+          <div style="font-size:10.5px;color:#6b665e;margin-top:6px;line-height:1.5">PNG / JPG / SVG. Background is removed in your browser — "Removing background… ~10 seconds" — then cached so it runs once per logo. Keep original if the removal damaged it.</div>
+        </div>
+      </div>
+      <div style="margin-top:14px"><label>Logo treatment</label>
+        <div style="display:flex;gap:4px"><sc-for list="{{ treatOpts }}" as="o" hint-placeholder-count="3"><button onClick="{{ setTreat }}" data-v="{{ o.id }}" style="border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-size:11px;padding:6px 12px;cursor:pointer" style-hover="border-color:#B69141">{{ o.label }}</button></sc-for></div>
+        <div style="font-size:10.5px;color:#6b665e;margin-top:6px">White is auto-selected on photo backgrounds, black on light grounds — override per piece in the Print Shop.</div>
+      </div>
+    </div>
+    <div style="flex:1.2;min-width:300px;background:#fff;border:1px solid rgba(0,0,0,.08);padding:18px 20px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#856C3B;font-weight:700">Event details</div></div>
+      <label style="display:flex;align-items:center;gap:10px;margin:12px 0 0;cursor:pointer;font-size:12px;letter-spacing:.1em"><input type="checkbox" checked="{{ f.isPublic }}" onChange="{{ onField }}" data-k="isPublic">Public event — build social graphics + captions</label>
+      <div style="font-size:10.5px;color:#6b665e;margin-top:6px;line-height:1.5">Social only makes sense for public-facing events — expos, races, shows. Private partner tabling (fitness centers, residence clubhouses) does not need a social announcement. Unchecked, 07 · The Social Club is collapsed.</div>
+      <div style="margin-top:14px"><label>Event name</label><input value="{{ f.eventName }}" onInput="{{ onField }}" data-k="eventName" placeholder="Member Appreciation Night"></div>
+      <div style="margin-top:10px"><label>Venue / address</label><input value="{{ f.venue }}" onInput="{{ onField }}" data-k="venue"></div>
+      <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin-top:10px">
+        <div><label>Date</label><input type="date" value="{{ f.eventDate }}" onInput="{{ onField }}" data-k="eventDate"></div>
+        <div><label>Start</label><input type="time" value="{{ f.start }}" onInput="{{ onField }}" data-k="start"></div>
+        <div><label>End</label><input type="time" value="{{ f.end }}" onInput="{{ onField }}" data-k="end"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- PLAYBOOK NOTES RAIL -->
+<div data-screen-label="Playbook notes" style="width:270px;flex-shrink:0;position:sticky;top:64px;background:#fff;border:1px solid rgba(0,0,0,.08);padding:18px 20px;box-sizing:border-box">
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#856C3B;font-weight:700">Playbook notes</div><span style="font-size:9px;letter-spacing:.14em;color:#000;font-weight:700">{{ tpl.n }} · {{ tpl.mode }}</span></div>
+  <div style="font-weight:300;font-size:16px;line-height:1.25;margin-top:10px;color:#000;letter-spacing:.02em">{{ tpl.name }}</div>
+  <div style="font-size:12px;line-height:1.5;margin-top:8px;color:#000">{{ tpl.audience }}</div>
+  <div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#856C3B;font-weight:700;margin-top:16px;border-top:1px solid rgba(0,0,0,.08);padding-top:12px">Door script</div>
+  <sc-for list="{{ tpl.script }}" as="s" hint-placeholder-count="2"><div style="font-size:11.5px;line-height:1.5;margin-top:8px;color:#000">{{ s }}</div></sc-for>
+  <div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#856C3B;font-weight:700;margin-top:16px;border-top:1px solid rgba(0,0,0,.08);padding-top:12px">Go deeper — 3 questions</div>
+  <sc-for list="{{ tpl.questions }}" as="q" hint-placeholder-count="3"><div style="font-size:11.5px;line-height:1.5;margin-top:8px;display:flex;gap:8px"><span style="color:#B69141">✓</span><span>{{ q }}</span></div></sc-for>
+  <div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#856C3B;font-weight:700;margin-top:16px;border-top:1px solid rgba(0,0,0,.08);padding-top:12px">What to get from this partner</div>
+  <div style="font-size:11.5px;line-height:1.5;margin-top:8px">{{ tpl.get }}</div>
+</div>
+</div>
+
+<div style="margin-top:0">
+<!-- 05 HERO PHOTO -->
+<div id="sec-05" data-screen-label="05 Hero photo" style="margin-top:56px">
+  <div style="border-bottom:2px solid #000;padding-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div>
+      <div style="font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#856C3B;font-weight:700">05 · Hero photo</div>
+      <div style="font-weight:300;font-size:27px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px">One photo, every piece</div>
+    </div>
+    <div style="font-size:12px;color:#6b665e;max-width:400px;line-height:1.5">Library filtered to {{ tpl.name }}. Framing is stored per piece — the table sign crop can differ from the story crop. Nothing ever leaves a gap.</div>
+  </div>
+  <div style="background:#fff;border:1px solid rgba(0,0,0,.08);padding:16px 20px;margin-top:20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+    <div style="width:150px;height:92px;flex-shrink:0;background-color:#C9C7C4;background-image:{{ photoCss }};background-repeat:no-repeat;background-size:cover;background-position:{{ photoPos }};border:1px solid rgba(0,0,0,.14)"></div>
+    <div style="flex:1;min-width:240px">
+      <div style="display:flex;gap:10px;font-size:10px;color:#6b665e;align-items:center"><span style="width:52px">Focus ←→</span><input type="range" min="0" max="100" value="{{ f.focusX }}" onInput="{{ onField }}" data-k="focusX" style="flex:1"></div>
+      <div style="display:flex;gap:10px;margin-top:6px;font-size:10px;color:#6b665e;align-items:center"><span style="width:52px">Focus ↑↓</span><input type="range" min="0" max="100" value="{{ f.focusY }}" onInput="{{ onField }}" data-k="focusY" style="flex:1"></div>
+    </div>
+    <label style="border:1px solid #000;background:#fff;color:#000;font-size:11px;letter-spacing:.08em;padding:9px 12px;cursor:pointer;text-align:center;margin:0;text-transform:none;font-weight:400" style-hover="background:#F6EDDC">Upload your own<input type="file" accept="image/*" onChange="{{ onUpload }}" style="display:none"></label>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin-top:14px">
+    <sc-for list="{{ library }}" as="p" hint-placeholder-count="8">
+      <div onClick="{{ pickPhoto }}" data-v="{{ p.id }}" style="height:84px;background-color:#C9C7C4;background-image:{{ p.css }};background-size:cover;background-position:center;cursor:pointer;border:{{ p.bw }} solid {{ p.bc }};display:flex;align-items:flex-end;padding:6px;box-sizing:border-box" style-hover="border-color:#B69141"><span style="font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);padding:3px 6px">{{ p.label }}</span></div>
+    </sc-for>
+  </div>
+</div>
+
+<!-- 06 PRINT SHOP -->
+<div id="sec-06" data-screen-label="06 Print Shop" style="margin-top:56px">
+  <div style="border-bottom:2px solid #000;padding-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div>
+      <div style="font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#856C3B;font-weight:700">06 · The Print Shop</div>
+      <div style="font-weight:300;font-size:27px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px">Table sign, flyer, 2-up, 4-up</div>
+    </div>
+    <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+      <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap"><span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#856C3B;font-weight:700;margin-right:6px">Sign design</span><sc-for list="{{ badgeOpts }}" as="o" hint-placeholder-count="2"><button onClick="{{ setBadge }}" data-v="{{ o.id }}" style="border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-size:11px;padding:6px 12px;cursor:pointer" style-hover="border-color:#B69141">{{ o.label }}</button></sc-for></div>
+    </div>
+  </div>
+  <sc-if value="{{ qrMissing }}" hint-placeholder-val="{{ false }}"><div style="margin-top:16px;background:#000;color:#fff;padding:14px 18px;font-size:12.5px;line-height:1.5;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="color:#DFBA6C;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:10.5px">Hard stop</span>Nothing exports without the GHL QR code. <a href="#sec-02" style="color:#DFBA6C;font-weight:700">Upload it in 02 →</a></div></sc-if>
+
+  <div style="display:flex;flex-direction:column;gap:28px;margin-top:20px">
+
+    <!-- P1 TABLE SIGN -->
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start"><div style="min-width:0">
+      <div style="container-type:inline-size;width:100%;aspect-ratio:612/792;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.18)">
+        <div id="asset-p1" style="width:612px;height:792px;transform:scale(tan(atan2(100cqw, 612px)));transform-origin:top left;background:{{ p1.ground }};color:#000;position:relative;display:flex;flex-direction:column;box-sizing:border-box">
+          <sc-if value="{{ badgeHex }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:30px 40px 0"><img src="assets/logo-horizontal.png" alt="SEROTONIN®" style="height:72px;width:auto;display:block"><span style="font-size:11px;letter-spacing:.3em;font-weight:700;text-transform:uppercase">{{ c.cityUp }}</span></div>
+            <div style="height:1px;background:#000;margin:16px 40px 0"></div>
+            <div style="height:268px;margin:18px 40px 0;background-color:#C9C7C4;background-image:{{ p1.photoCss }};background-repeat:no-repeat;background-size:cover;background-position:{{ p1.photoPos }};position:relative"><sc-if value="{{ p1.ovOn }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:{{ p1.ovX }}%;top:{{ p1.ovY }}%;transform:{{ p1.ovTf }};color:{{ p1.ovColor }};font-size:{{ p1.ovFz }}px;line-height:1.35;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-align:{{ p1.ovAlign }};max-width:82%;white-space:pre-line;text-wrap:pretty">{{ p1.ovText }}</div></sc-if></div>
+            <div style="padding:22px 40px 0">
+              <div style="font-weight:300;font-size:{{ bandFz }}px;line-height:1.02;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(90deg,#856C3B 0%,#B69141 55%,#DFBA6C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:pretty">{{ badgeText }}</div>
+              <div style="width:72px;height:2px;background:#B69141;margin-top:14px"></div>
+              <sc-if value="{{ hasSecond }}" hint-placeholder-val="{{ true }}">
+              <div style="font-weight:300;font-size:{{ p1HeadFz }}px;line-height:1.12;letter-spacing:.01em;margin-top:14px;text-wrap:pretty">{{ offerHeadline }}</div>
+              <div style="font-size:13px;line-height:1.45;margin-top:10px;color:#000"><b style="color:#856C3B;letter-spacing:.14em;text-transform:uppercase;font-size:10px">{{ secondLabel }}</b><br>{{ secondLine }}</div>
+              <div style="font-size:12px;font-weight:700;margin-top:14px;letter-spacing:.06em;text-transform:uppercase">{{ urgencyLine }}</div>
+              </sc-if>
+              <sc-if value="{{ singleOffer }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:20px;font-weight:700;margin-top:34px;letter-spacing:.12em;text-transform:uppercase;text-align:center;line-height:1.3">{{ urgencyLine }}</div>
+              </sc-if>
+            </div>
+            <div style="margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;padding:0 40px 14px">
+              <div style="font-size:9px;color:#6b665e;line-height:1.45;max-width:330px">{{ legal }}</div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:118px;height:118px;background:#fff;border:1px solid rgba(0,0,0,.3);background-image:{{ qrBg }};background-size:cover;display:flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:.12em;color:#b8b2a8;text-align:center">{{ qrLabelBox }}</div><div style="font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:700">{{ scanCta }}</div></div>
+            </div>
+            <div style="height:44px;background:linear-gradient(90deg,#000 0%,#B69141 100%);display:flex;align-items:center;justify-content:space-between;padding:0 40px;flex-shrink:0"><span style="color:#fff;font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700">{{ tagline }}</span><span style="color:#fff;font-size:10px;letter-spacing:.1em">{{ c.printPhone }}</span></div>
+          </sc-if>
+          <sc-if value="{{ badgeBand }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#000;padding:34px 40px 26px;position:relative">
+              <img src="assets/logo-horizontal-reverse.png" alt="SEROTONIN®" style="position:absolute;right:40px;top:30px;height:29px;width:auto;display:block">
+              <div style="color:#fff;font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;padding-right:200px">{{ partnerLine }}</div>
+              <div style="font-weight:300;color:#DFBA6C;font-size:{{ bandFz }}px;line-height:1.06;letter-spacing:.08em;text-transform:uppercase;margin-top:14px;text-wrap:pretty">{{ badgeText }}</div>
+              <div style="width:72px;height:2px;background:#B69141;margin-top:18px"></div>
+              <div style="color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:12px">{{ whenLine }}</div>
+            </div>
+            <div style="height:258px;background-color:#C9C7C4;background-image:{{ p1.photoCss }};background-repeat:no-repeat;background-size:cover;background-position:{{ p1.photoPos }};position:relative"><sc-if value="{{ p1.ovOn }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:{{ p1.ovX }}%;top:{{ p1.ovY }}%;transform:{{ p1.ovTf }};color:{{ p1.ovColor }};font-size:{{ p1.ovFz }}px;line-height:1.35;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-align:{{ p1.ovAlign }};max-width:82%;white-space:pre-line;text-wrap:pretty">{{ p1.ovText }}</div></sc-if></div>
+            <div style="background:#000;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+              <div style="color:#DFBA6C;font-size:15px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;flex:1;text-align:center;line-height:1.4">{{ urgencyLine }}</div>
+            </div>
+            <div style="margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;padding:16px 40px 14px;gap:24px">
+              <div style="flex:1;min-width:0">
+                <div style="font-weight:300;font-size:{{ p1BigFz }}px;line-height:1.08;letter-spacing:.01em;text-wrap:pretty;color:#000">{{ offerHeadline }}</div>
+                <sc-if value="{{ hasSecond }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:1.45;margin-top:10px;color:#333">{{ secondLabel }} — {{ secondLine }}</div></sc-if>
+                <div style="font-size:9px;color:#6b665e;line-height:1.45;max-width:330px;margin-top:16px">{{ legal }}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0"><div style="width:104px;height:104px;background:#fff;border:1px solid rgba(0,0,0,.3);background-image:{{ qrBg }};background-size:cover;display:flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:.12em;color:#b8b2a8;text-align:center">{{ qrLabelBox }}</div><div style="font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:700">{{ scanCta }}</div></div>
+            </div>
+            <div style="height:44px;background:linear-gradient(90deg,#000 0%,#B69141 100%);display:flex;align-items:center;justify-content:space-between;padding:0 40px;flex-shrink:0"><span style="color:#fff;font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700">{{ tagline }}</span><span style="color:#fff;font-size:10px;letter-spacing:.1em">{{ c.printPhone }}</span></div>
+          </sc-if>
+          <sc-if value="{{ badgePhoto }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;inset:0;background-color:#C9C7C4;background-image:{{ p1.photoCss }};background-repeat:no-repeat;background-size:cover;background-position:{{ p1.photoPos }}"></div>
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 30%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.92) 100%)"></div>
+            <div style="position:absolute;right:0;top:0;bottom:0;width:22px;background:linear-gradient(180deg,#856C3B 0%,#B69141 30%,#DFBA6C 52%,#B69141 78%,#856C3B 100%)"></div>
+            <div style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:30px 62px 0 40px"><img src="assets/logo-horizontal-reverse.png" alt="SEROTONIN®" style="height:60px;width:auto;display:block"><span style="font-size:11px;letter-spacing:.3em;font-weight:700;text-transform:uppercase;color:#fff">{{ c.cityUp }}</span></div>
+            <div style="position:relative;margin-top:auto;padding:0 62px 0 40px;color:#fff">
+              <div style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:#DFBA6C">{{ partnerLine }}</div>
+              <div style="font-weight:300;font-size:{{ bandFz }}px;line-height:1.06;letter-spacing:.06em;text-transform:uppercase;margin-top:12px;text-wrap:pretty;color:#fff">{{ badgeText }}</div>
+              <div style="width:72px;height:2px;background:#B69141;margin-top:16px"></div>
+              <div style="font-size:15px;line-height:1.4;margin-top:14px;max-width:400px;text-wrap:pretty">{{ offerHeadline }}</div>
+              <sc-if value="{{ hasSecond }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;line-height:1.45;margin-top:8px;max-width:400px"><b style="color:#DFBA6C;letter-spacing:.14em;text-transform:uppercase;font-size:10px">{{ secondLabel }}</b> — {{ secondLine }}</div></sc-if>
+              <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:12px">{{ whenLine }}</div>
+              <div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#DFBA6C;margin-top:6px">{{ urgencyLine }}</div>
+              <sc-if value="{{ p1.ovOn }}" hint-placeholder-val="{{ true }}"><div style="margin-top:14px;color:{{ p1.ovColor }};font-size:{{ p1.ovFz }}px;line-height:1.35;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-align:{{ p1.ovAlign }};max-width:82%;white-space:pre-line;text-wrap:pretty">{{ p1.ovText }}</div></sc-if>
+              <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:18px;padding-bottom:14px">
+                <div style="font-size:9px;color:rgba(255,255,255,.7);line-height:1.45;max-width:330px">{{ legal }}</div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:104px;height:104px;background:#fff;border:1px solid rgba(0,0,0,.3);background-image:{{ qrBg }};background-size:cover;display:flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:.12em;color:#b8b2a8;text-align:center">{{ qrLabelBox }}</div><div style="font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:#fff">{{ scanCta }}</div></div>
+              </div>
+            </div>
+            <div style="position:relative;height:44px;background:linear-gradient(90deg,#000 0%,#B69141 100%);display:flex;align-items:center;justify-content:space-between;padding:0 62px 0 40px;flex-shrink:0"><span style="color:#fff;font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700">{{ tagline }}</span><span style="color:#fff;font-size:10px;letter-spacing:.1em">{{ c.printPhone }}</span></div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;align-items:center"><span style="font-size:10.5px;color:#6b665e;flex:1">P1 · Table sign · 8.5×11 · 300 dpi</span><button onClick="{{ dlPng }}" data-a="p1" style="border:1px solid #000;background:#000;color:#fff;font-size:11px;letter-spacing:.1em;padding:7px 12px;cursor:pointer;opacity:{{ dlOp }}" style-hover="background:#1A1A1A">↓ PNG</button><button onClick="{{ dlPdf }}" data-a="p1" style="border:1px solid #000;background:#fff;color:#000;font-size:11px;letter-spacing:.1em;padding:7px 12px;cursor:pointer;opacity:{{ dlOp }}" style-hover="background:#F6EDDC">↓ PDF</button></div>
+    </div>
+      <div style="min-width:0;background:#fff;border:1px solid rgba(0,0,0,.08);padding:18px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#856C3B;font-weight:700">Photo for this piece</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px"><sc-for list="{{ p1.library }}" as="p" hint-placeholder-count="6"><div onClick="{{ pickPiecePhoto }}" data-p="p1" data-v="{{ p.id }}" title="{{ p.label }}" style="aspect-ratio:1;background-color:#C9C7C4;background-image:{{ p.css }};background-size:cover;background-position:center;cursor:pointer;outline:{{ p.bw }} solid {{ p.bc }};outline-offset:-{{ p.bw }}"></div></sc-for></div>
+        <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Focus ←→</span><input type="range" min="0" max="100" value="{{ p1.focusX }}" onInput="{{ onPieceField }}" data-p="p1" data-k="focusX" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+        <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Focus ↑↓</span><input type="range" min="0" max="100" value="{{ p1.focusY }}" onInput="{{ onPieceField }}" data-p="p1" data-k="focusY" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+        <div style="border-top:1px solid rgba(0,0,0,.08);padding-top:12px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#856C3B;font-weight:700">Text on the photo</span><label style="display:flex;gap:6px;align-items:center;font-size:11px;margin:0;cursor:pointer;letter-spacing:0;text-transform:none;color:#000;font-weight:400"><input type="checkbox" checked="{{ p1.ovOn }}" onChange="{{ onPieceField }}" data-p="p1" data-k="ovOn" style="width:14px;height:14px;padding:0">Show</label></div>
+          <textarea rows="2" value="{{ p1.ovTextRaw }}" onInput="{{ onPieceText }}" data-p="p1" data-k="ovText" placeholder="{{ p1.ovDefault }}" style="font-size:12px"></textarea>
+          <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Color</span><sc-for list="{{ p1.ovColors }}" as="o" hint-placeholder-count="2"><button onClick="{{ setPieceOpt }}" data-p="p1" data-k="ovColor" data-v="{{ o.id }}" style="border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-size:11px;padding:5px 14px;cursor:pointer">{{ o.label }}</button></sc-for></div>
+          <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Size</span><input type="range" min="7" max="30" value="{{ p1.ovFzRaw }}" onInput="{{ onPieceField }}" data-p="p1" data-k="ovFz" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+          <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Move ←→</span><input type="range" min="0" max="100" value="{{ p1.ovX }}" onInput="{{ onPieceField }}" data-p="p1" data-k="ovX" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+          <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Move ↑↓</span><input type="range" min="0" max="100" value="{{ p1.ovY }}" onInput="{{ onPieceField }}" data-p="p1" data-k="ovY" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+        </div>
+        <sc-if value="{{ p1.custom }}" hint-placeholder-val="{{ false }}"><button onClick="{{ resetPiece }}" data-p="p1" style="border:none;background:none;color:#856C3B;font-size:12px;cursor:pointer;padding:0;text-align:left">↺ Use the master photo</button></sc-if>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.45;cursor:pointer;border-top:1px solid rgba(0,0,0,.08);padding-top:12px;margin:0;letter-spacing:0;text-transform:none;color:#000;font-weight:400"><input type="checkbox" checked="{{ p1.inhouse }}" onChange="{{ onPieceField }}" data-p="p1" data-k="inhouse" style="width:16px;height:16px;margin-top:1px;flex-shrink:0;padding:0">In-house printing — save ink by removing the background color.</label>
+      </div>
+    </div>
+
+    <!-- P2 FULL FLYER -->
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start"><div style="min-width:0">
+      <div style="container-type:inline-size;width:100%;aspect-ratio:612/792;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.18)">
+        <div id="asset-p2" style="width:612px;height:792px;transform:scale(tan(atan2(100cqw, 612px)));transform-origin:top left;background:{{ p2.ground }};color:#000;position:relative;display:flex;flex-direction:column;box-sizing:border-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:30px 40px 0"><img src="assets/logo-horizontal.png" alt="SEROTONIN®" style="height:60px;width:auto;display:block"><span style="font-size:11px;letter-spacing:.3em;font-weight:700;text-transform:uppercase">{{ c.cityUp }}</span></div>
+          <div style="height:1px;background:#000;margin:16px 40px 0"></div>
+          <div style="display:flex;gap:22px;padding:20px 40px 0;align-items:stretch">
+            <div style="width:250px;flex-shrink:0;background-color:#C9C7C4;background-image:{{ p2.photoCss }};background-repeat:no-repeat;background-size:cover;background-position:{{ p2.photoPos }};min-height:240px;position:relative"><sc-if value="{{ p2.ovOn }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:{{ p2.ovX }}%;top:{{ p2.ovY }}%;transform:{{ p2.ovTf }};color:{{ p2.ovColor }};font-size:{{ p2.ovFz }}px;line-height:1.35;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-align:{{ p2.ovAlign }};max-width:76%;padding:0 14px;box-sizing:border-box;white-space:pre-line;text-wrap:pretty">{{ p2.ovText }}</div></sc-if></div>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+              <div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#856C3B;font-weight:700">{{ partnerLine }}</div>
+              <div style="font-weight:300;font-size:26px;line-height:1.12;margin-top:8px;text-wrap:pretty">{{ offerHeadline }}</div>
+              <sc-if value="{{ hasSecond }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;line-height:1.45;margin-top:10px"><b style="color:#856C3B;letter-spacing:.14em;text-transform:uppercase;font-size:9.5px">{{ secondLabel }}</b><br>{{ secondLine }}</div></sc-if>
+              <div style="font-size:11px;font-weight:700;margin-top:12px;letter-spacing:.06em;text-transform:uppercase">{{ urgencyLine }}</div>
+              </div>
+          </div>
+          <div style="padding:22px 40px 0">
+            <div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#856C3B;font-weight:700">About Serotonin Centers</div>
+            <div style="font-size:11.5px;line-height:1.55;margin-top:6px;text-wrap:pretty">{{ positioning }}</div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px">
+              <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4"><div><div style="font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;border-bottom:1px solid #B69141;padding-bottom:5px">{{ g.name }}</div><div style="font-size:9px;line-height:1.6;color:#000;margin-top:6px">{{ g.list }}</div></div></sc-for>
+            </div>
+          </div>
+          <div style="margin-top:auto;padding:0 40px 12px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px">
+            <div style="display:flex;align-items:flex-end;gap:12px"><div style="width:86px;height:86px;flex-shrink:0;background:#fff;border:1px solid rgba(0,0,0,.3);background-image:{{ qrBg }};background-size:cover;display:flex;align-items:center;justify-content:center;font-size:8px;letter-spacing:.12em;color:#b8b2a8;text-align:center">{{ qrLabelBox }}</div><div style="font-size:10px;line-height:1.55;color:#000"><b style="letter-spacing:.2em;text-transform:uppercase;font-size:9.5px">{{ scanCta }}</b><br><b style="letter-spacing:.18em;text-transform:uppercase;font-size:10px">Serotonin Centers {{ c.loc }}</b><br>{{ c.address }} · {{ c.cityStateZip }}<br>{{ c.printPhone }} · {{ c.email }} · @{{ c.instagram }}</div></div>
+            <div style="font-size:8px;color:#6b665e;line-height:1.45;max-width:170px;text-align:right">{{ legal }}</div>
+          </div>
+          <div style="height:44px;background:linear-gradient(90deg,#000 0%,#B69141 100%);display:flex;align-items:center;justify-content:center;padding:0 40px;flex-shrink:0"><span style="color:#fff;font-size:13px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;white-space:nowrap">{{ tagline }}</span></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;align-items:center"><span style="font-size:10.5px;color:#6b665e;flex:1">P2 · Full-page flyer · 8.5×11</span><button onClick="{{ dlPng }}" data-a="p2" style="border:1px solid #000;background:#000;color:#fff;font-size:11px;letter-spacing:.1em;padding:7px 12px;cursor:pointer;opacity:{{ dlOp }}" style-hover="background:#1A1A1A">↓ PNG</button><button onClick="{{ dlPdf }}" data-a="p2" style="border:1px solid #000;background:#fff;color:#000;font-size:11px;letter-spacing:.1em;padding:7px 12px;cursor:pointer;opacity:{{ dlOp }}" style-hover="background:#F6EDDC">↓ PDF</button></div>
+    </div>
+      <div style="min-width:0;background:#fff;border:1px solid rgba(0,0,0,.08);padding:18px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#856C3B;font-weight:700">Photo for this piece</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px"><sc-for list="{{ p2.library }}" as="p" hint-placeholder-count="6"><div onClick="{{ pickPiecePhoto }}" data-p="p2" data-v="{{ p.id }}" title="{{ p.label }}" style="aspect-ratio:1;background-color:#C9C7C4;background-image:{{ p.css }};background-size:cover;background-position:center;cursor:pointer;outline:{{ p.bw }} solid {{ p.bc }};outline-offset:-{{ p.bw }}"></div></sc-for></div>
+        <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Focus ←→</span><input type="range" min="0" max="100" value="{{ p2.focusX }}" onInput="{{ onPieceField }}" data-p="p2" data-k="focusX" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+        <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Focus ↑↓</span><input type="range" min="0" max="100" value="{{ p2.focusY }}" onInput="{{ onPieceField }}" data-p="p2" data-k="focusY" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+        <div style="border-top:1px solid rgba(0,0,0,.08);padding-top:12px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#856C3B;font-weight:700">Text on the photo</span><label style="display:flex;gap:6px;align-items:center;font-size:11px;margin:0;cursor:pointer;letter-spacing:0;text-transform:none;color:#000;font-weight:400"><input type="checkbox" checked="{{ p2.ovOn }}" onChange="{{ onPieceField }}" data-p="p2" data-k="ovOn" style="width:14px;height:14px;padding:0">Show</label></div>
+          <textarea rows="2" value="{{ p2.ovTextRaw }}" onInput="{{ onPieceText }}" data-p="p2" data-k="ovText" placeholder="{{ p2.ovDefault }}" style="font-size:12px"></textarea>
+          <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Color</span><sc-for list="{{ p2.ovColors }}" as="o" hint-placeholder-count="2"><button onClick="{{ setPieceOpt }}" data-p="p2" data-k="ovColor" data-v="{{ o.id }}" style="border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-size:11px;padding:5px 14px;cursor:pointer">{{ o.label }}</button></sc-for></div>
+          <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Size</span><input type="range" min="7" max="30" value="{{ p2.ovFzRaw }}" onInput="{{ onPieceField }}" data-p="p2" data-k="ovFz" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+          <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Move ←→</span><input type="range" min="0" max="100" value="{{ p2.ovX }}" onInput="{{ onPieceField }}" data-p="p2" data-k="ovX" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+          <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Move ↑↓</span><input type="range" min="0" max="100" value="{{ p2.ovY }}" onInput="{{ onPieceField }}" data-p="p2" data-k="ovY" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+        </div>
+        <sc-if value="{{ p2.custom }}" hint-placeholder-val="{{ false }}"><button onClick="{{ resetPiece }}" data-p="p2" style="border:none;background:none;color:#856C3B;font-size:12px;cursor:pointer;padding:0;text-align:left">↺ Use the master photo</button></sc-if>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.45;cursor:pointer;border-top:1px solid rgba(0,0,0,.08);padding-top:12px;margin:0;letter-spacing:0;text-transform:none;color:#000;font-weight:400"><input type="checkbox" checked="{{ p2.inhouse }}" onChange="{{ onPieceField }}" data-p="p2" data-k="inhouse" style="width:16px;height:16px;margin-top:1px;flex-shrink:0;padding:0">In-house printing — save ink by removing the background color.</label>
+      </div>
+    </div>
+
+    <!-- P3 HALF 2-UP -->
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start"><div style="min-width:0">
+      <div style="container-type:inline-size;width:100%;aspect-ratio:612/792;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.18)">
+        <div id="asset-p3" style="width:612px;height:792px;transform:scale(tan(atan2(100cqw, 612px)));transform-origin:top left;background:#fff;color:#000;position:relative;display:flex;flex-direction:column">
+          <sc-for list="{{ two }}" as="i" hint-placeholder-count="2">
+            <div style="height:396px;background:{{ p3.ground }};display:flex;box-sizing:border-box;padding:28px 34px;gap:18px;border-bottom:1px solid #b8b2a8;position:relative">
+              <div style="width:186px;flex-shrink:0;background-color:#C9C7C4;background-image:{{ p3.photoCss }};background-repeat:no-repeat;background-size:cover;background-position:{{ p3.photoPos }};position:relative"><sc-if value="{{ p3.ovOn }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:{{ p3.ovX }}%;top:{{ p3.ovY }}%;transform:{{ p3.ovTf }};color:{{ p3.ovColor }};font-size:{{ p3.ovFz }}px;line-height:1.35;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-align:{{ p3.ovAlign }};max-width:76%;padding:0 12px;box-sizing:border-box;white-space:pre-line;text-wrap:pretty">{{ p3.ovText }}</div></sc-if></div>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+                <div style="display:flex;justify-content:space-between;align-items:center"><img src="assets/logo-horizontal.png" alt="SEROTONIN®" style="height:66px;width:auto;display:block"></div>
+                <div style="height:1px;background:#000;margin-top:10px"></div>
+                <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#856C3B;font-weight:700;margin-top:12px">{{ partnerLine }}</div>
+                <div style="font-weight:300;font-size:20px;line-height:1.14;margin-top:6px;text-wrap:pretty">{{ offerHeadline }}</div>
+                <sc-if value="{{ hasSecond }}" hint-placeholder-val="{{ true }}"><div style="font-size:10px;line-height:1.45;margin-top:7px"><b style="color:#856C3B;letter-spacing:.12em;text-transform:uppercase;font-size:8.5px">{{ secondLabel }}</b> {{ secondLine }}</div></sc-if>
+                <div style="font-size:9.5px;font-weight:700;margin-top:9px;letter-spacing:.06em;text-transform:uppercase">{{ urgencyLine }}</div>
+                <div style="font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin-top:10px">What we do...</div>
+                <div style="font-size:9px;line-height:1.5;color:#000;margin-top:4px;text-wrap:pretty">{{ positioningShort }}</div>
+                <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:10px">
+                  <div style="font-size:8.5px;line-height:1.5"><b style="letter-spacing:.14em;text-transform:uppercase">Serotonin Centers {{ c.loc }}</b><br>{{ c.address }}, {{ c.cityStateZip }}<br>{{ c.printPhone }} · {{ c.web }}<div style="font-size:6.5px;color:#6b665e;margin-top:5px;line-height:1.4">{{ legal }}</div></div>
+                  <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0"><div style="width:70px;height:70px;background:#fff;border:1px solid rgba(0,0,0,.3);background-image:{{ qrBg }};background-size:cover;display:flex;align-items:center;justify-content:center;font-size:7px;color:#b8b2a8;text-align:center">{{ qrLabelBox }}</div><div style="font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700">{{ scanCta }}</div></div>
+                </div>
+              </div>
+              <div style="position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(90deg,#000 0%,#B69141 100%);display:flex;align-items:center;padding:0 34px"><span style="color:#fff;font-size:6.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700">{{ tagline }}</span></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;align-items:center"><span style="font-size:10.5px;color:#6b665e;flex:1">P3 · Half-page 2-up · cut lines in PDF</span><button onClick="{{ dlPng }}" data-a="p3" style="border:1px solid #000;background:#000;color:#fff;font-size:11px;letter-spacing:.1em;padding:7px 12px;cursor:pointer;opacity:{{ dlOp }}" style-hover="background:#1A1A1A">↓ PNG</button><button onClick="{{ dlPdf }}" data-a="p3" style="border:1px solid #000;background:#fff;color:#000;font-size:11px;letter-spacing:.1em;padding:7px 12px;cursor:pointer;opacity:{{ dlOp }}" style-hover="background:#F6EDDC">↓ PDF</button></div>
+    </div>
+      <div style="min-width:0;background:#fff;border:1px solid rgba(0,0,0,.08);padding:18px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#856C3B;font-weight:700">Photo for this piece</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px"><sc-for list="{{ p3.library }}" as="p" hint-placeholder-count="6"><div onClick="{{ pickPiecePhoto }}" data-p="p3" data-v="{{ p.id }}" title="{{ p.label }}" style="aspect-ratio:1;background-color:#C9C7C4;background-image:{{ p.css }};background-size:cover;background-position:center;cursor:pointer;outline:{{ p.bw }} solid {{ p.bc }};outline-offset:-{{ p.bw }}"></div></sc-for></div>
+        <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Focus ←→</span><input type="range" min="0" max="100" value="{{ p3.focusX }}" onInput="{{ onPieceField }}" data-p="p3" data-k="focusX" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+        <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Focus ↑↓</span><input type="range" min="0" max="100" value="{{ p3.focusY }}" onInput="{{ onPieceField }}" data-p="p3" data-k="focusY" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+        <div style="border-top:1px solid rgba(0,0,0,.08);padding-top:12px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#856C3B;font-weight:700">Text on the photo</span><label style="display:flex;gap:6px;align-items:center;font-size:11px;margin:0;cursor:pointer;letter-spacing:0;text-transform:none;color:#000;font-weight:400"><input type="checkbox" checked="{{ p3.ovOn }}" onChange="{{ onPieceField }}" data-p="p3" data-k="ovOn" style="width:14px;height:14px;padding:0">Show</label></div>
+          <textarea rows="2" value="{{ p3.ovTextRaw }}" onInput="{{ onPieceText }}" data-p="p3" data-k="ovText" placeholder="{{ p3.ovDefault }}" style="font-size:12px"></textarea>
+          <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Color</span><sc-for list="{{ p3.ovColors }}" as="o" hint-placeholder-count="2"><button onClick="{{ setPieceOpt }}" data-p="p3" data-k="ovColor" data-v="{{ o.id }}" style="border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-size:11px;padding:5px 14px;cursor:pointer">{{ o.label }}</button></sc-for></div>
+          <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Size</span><input type="range" min="7" max="30" value="{{ p3.ovFzRaw }}" onInput="{{ onPieceField }}" data-p="p3" data-k="ovFz" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+          <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Move ←→</span><input type="range" min="0" max="100" value="{{ p3.ovX }}" onInput="{{ onPieceField }}" data-p="p3" data-k="ovX" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+          <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Move ↑↓</span><input type="range" min="0" max="100" value="{{ p3.ovY }}" onInput="{{ onPieceField }}" data-p="p3" data-k="ovY" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+        </div>
+        <sc-if value="{{ p3.custom }}" hint-placeholder-val="{{ false }}"><button onClick="{{ resetPiece }}" data-p="p3" style="border:none;background:none;color:#856C3B;font-size:12px;cursor:pointer;padding:0;text-align:left">↺ Use the master photo</button></sc-if>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.45;cursor:pointer;border-top:1px solid rgba(0,0,0,.08);padding-top:12px;margin:0;letter-spacing:0;text-transform:none;color:#000;font-weight:400"><input type="checkbox" checked="{{ p3.inhouse }}" onChange="{{ onPieceField }}" data-p="p3" data-k="inhouse" style="width:16px;height:16px;margin-top:1px;flex-shrink:0;padding:0">In-house printing — save ink by removing the background color.</label>
+      </div>
+    </div>
+
+    <!-- P4 QUARTER 4-UP -->
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start"><div style="min-width:0">
+      <div style="container-type:inline-size;width:100%;aspect-ratio:612/792;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.18)">
+        <div id="asset-p4" style="width:612px;height:792px;transform:scale(tan(atan2(100cqw, 612px)));transform-origin:top left;background:#fff;color:#000;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
+          <sc-for list="{{ four }}" as="i" hint-placeholder-count="4">
+            <div style="background:{{ p4.ground }};border:1px solid #b8b2a8;box-sizing:border-box;display:flex;flex-direction:column;padding:22px 22px 0;position:relative;overflow:hidden">
+              <div style="display:flex;justify-content:center;align-items:center"><img src="assets/logo-horizontal.png" alt="SEROTONIN®" style="height:44px;width:auto;display:block"></div>
+              <div style="height:1px;background:#000;margin-top:9px"></div>
+              <div style="height:118px;margin-top:10px;background-color:#C9C7C4;background-image:{{ p4.photoCss }};background-repeat:no-repeat;background-size:cover;background-position:{{ p4.photoPos }};position:relative"><sc-if value="{{ p4.ovOn }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:{{ p4.ovX }}%;top:{{ p4.ovY }}%;transform:{{ p4.ovTf }};color:{{ p4.ovColor }};font-size:{{ p4.ovFz }}px;line-height:1.35;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-align:{{ p4.ovAlign }};max-width:80%;padding:0 8px;box-sizing:border-box;white-space:pre-line;text-wrap:pretty">{{ p4.ovText }}</div></sc-if></div>
+              <div style="font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#856C3B;font-weight:300;margin-top:10px">{{ badgeText }}</div>
+              <div style="font-weight:300;font-size:14px;line-height:1.2;margin-top:4px;text-wrap:pretty">{{ offerHeadline }}</div>
+              <sc-if value="{{ hasSecond }}" hint-placeholder-val="{{ true }}"><div style="font-size:8.5px;line-height:1.45;margin-top:5px">{{ secondLine }}</div></sc-if>
+              <div style="font-size:8px;font-weight:700;margin-top:6px;letter-spacing:.06em;text-transform:uppercase">{{ urgencyLine }}</div>
+              <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding-bottom:22px">
+                <div style="font-size:7px;line-height:1.5"><b style="letter-spacing:.14em;text-transform:uppercase">{{ c.loc }}</b><br>{{ c.address }}<br>{{ c.cityStateZip }}<br>{{ c.printPhone }}<div style="font-size:5.5px;color:#6b665e;margin-top:4px;line-height:1.4;max-width:150px">{{ legal }}</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0"><div style="width:58px;height:58px;background:#fff;border:1px solid rgba(0,0,0,.3);background-image:{{ qrBg }};background-size:cover;display:flex;align-items:center;justify-content:center;font-size:6.5px;color:#b8b2a8;text-align:center">{{ qrLabelBox }}</div><div style="font-size:6.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700">Scan for the offer</div></div>
+              </div>
+              <div style="position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(90deg,#000 0%,#B69141 100%);display:flex;align-items:center;padding:0 22px"><span style="color:#fff;font-size:5.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700">{{ tagline }}</span></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;align-items:center"><span style="font-size:10.5px;color:#6b665e;flex:1">P4 · Quarter-page 4-up · {{ p4Use }}</span><button onClick="{{ dlPng }}" data-a="p4" style="border:1px solid #000;background:#000;color:#fff;font-size:11px;letter-spacing:.1em;padding:7px 12px;cursor:pointer;opacity:{{ dlOp }}" style-hover="background:#1A1A1A">↓ PNG</button><button onClick="{{ dlPdf }}" data-a="p4" style="border:1px solid #000;background:#fff;color:#000;font-size:11px;letter-spacing:.1em;padding:7px 12px;cursor:pointer;opacity:{{ dlOp }}" style-hover="background:#F6EDDC">↓ PDF</button></div>
+    </div>
+      <div style="min-width:0;background:#fff;border:1px solid rgba(0,0,0,.08);padding:18px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#856C3B;font-weight:700">Photo for this piece</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px"><sc-for list="{{ p4.library }}" as="p" hint-placeholder-count="6"><div onClick="{{ pickPiecePhoto }}" data-p="p4" data-v="{{ p.id }}" title="{{ p.label }}" style="aspect-ratio:1;background-color:#C9C7C4;background-image:{{ p.css }};background-size:cover;background-position:center;cursor:pointer;outline:{{ p.bw }} solid {{ p.bc }};outline-offset:-{{ p.bw }}"></div></sc-for></div>
+        <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Focus ←→</span><input type="range" min="0" max="100" value="{{ p4.focusX }}" onInput="{{ onPieceField }}" data-p="p4" data-k="focusX" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+        <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Focus ↑↓</span><input type="range" min="0" max="100" value="{{ p4.focusY }}" onInput="{{ onPieceField }}" data-p="p4" data-k="focusY" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+        <div style="border-top:1px solid rgba(0,0,0,.08);padding-top:12px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#856C3B;font-weight:700">Text on the photo</span><label style="display:flex;gap:6px;align-items:center;font-size:11px;margin:0;cursor:pointer;letter-spacing:0;text-transform:none;color:#000;font-weight:400"><input type="checkbox" checked="{{ p4.ovOn }}" onChange="{{ onPieceField }}" data-p="p4" data-k="ovOn" style="width:14px;height:14px;padding:0">Show</label></div>
+          <textarea rows="2" value="{{ p4.ovTextRaw }}" onInput="{{ onPieceText }}" data-p="p4" data-k="ovText" placeholder="{{ p4.ovDefault }}" style="font-size:12px"></textarea>
+          <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Color</span><sc-for list="{{ p4.ovColors }}" as="o" hint-placeholder-count="2"><button onClick="{{ setPieceOpt }}" data-p="p4" data-k="ovColor" data-v="{{ o.id }}" style="border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-size:11px;padding:5px 14px;cursor:pointer">{{ o.label }}</button></sc-for></div>
+          <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Size</span><input type="range" min="7" max="30" value="{{ p4.ovFzRaw }}" onInput="{{ onPieceField }}" data-p="p4" data-k="ovFz" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+          <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Move ←→</span><input type="range" min="0" max="100" value="{{ p4.ovX }}" onInput="{{ onPieceField }}" data-p="p4" data-k="ovX" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+          <div style="display:flex;gap:10px;font-size:11px;color:#6b665e;align-items:center"><span style="width:64px">Move ↑↓</span><input type="range" min="0" max="100" value="{{ p4.ovY }}" onInput="{{ onPieceField }}" data-p="p4" data-k="ovY" style="flex:1;padding:0;border:none;background:transparent;accent-color:#856C3B"></div>
+        </div>
+        <sc-if value="{{ p4.custom }}" hint-placeholder-val="{{ false }}"><button onClick="{{ resetPiece }}" data-p="p4" style="border:none;background:none;color:#856C3B;font-size:12px;cursor:pointer;padding:0;text-align:left">↺ Use the master photo</button></sc-if>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.45;cursor:pointer;border-top:1px solid rgba(0,0,0,.08);padding-top:12px;margin:0;letter-spacing:0;text-transform:none;color:#000;font-weight:400"><input type="checkbox" checked="{{ p4.inhouse }}" onChange="{{ onPieceField }}" data-p="p4" data-k="inhouse" style="width:16px;height:16px;margin-top:1px;flex-shrink:0;padding:0">In-house printing — save ink by removing the background color.</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 07 SOCIAL -->
+<div id="sec-07" data-screen-label="07 Social Club" style="margin-top:56px;opacity:{{ socialOpacity }};transition:opacity .2s">
+  <div style="border-bottom:2px solid #000;padding-bottom:12px">
+    <div style="font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#856C3B;font-weight:700">07 · The Social Club</div>
+    <div style="font-weight:300;font-size:27px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px">Feed, story, post, cover + caption</div>
+  </div>
+  <sc-if value="{{ socialOff }}" hint-placeholder-val="{{ false }}"><div style="margin-top:16px;font-size:13px;color:#6b665e;background:#F6EDDC;padding:12px 14px;line-height:1.5">Social only makes sense for public-facing events. Turn on <b style="color:#000">Public event</b> and fill the event details in <a href="#sec-04" style="font-weight:700">04</a> to build these.</div></sc-if>
+  <sc-if value="{{ socialOn }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;gap:22px;margin-top:20px;flex-wrap:wrap;align-items:flex-start">
+    <div>
+      <div style="width:324px;height:324px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.18)"><div id="asset-s1" style="width:1080px;height:1080px;transform:scale(.3);transform-origin:top left;background:#000;position:relative;display:flex;flex-direction:column">
+        <div style="flex:1;background-color:#C9C7C4;background-image:{{ photoCss }};background-repeat:no-repeat;background-size:cover;background-position:{{ photoPos }};position:relative"><img src="assets/logo-horizontal-reverse.png" alt="SEROTONIN®" style="position:absolute;left:56px;top:48px;height:54px;width:auto"><div style="position:absolute;right:56px;top:56px;color:#fff;font-size:24px;letter-spacing:.3em;text-transform:uppercase;font-weight:700">{{ c.cityUp }}</div><div style="position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.85))"></div></div>
+        <div style="background:#000;padding:36px 56px 40px"><div style="color:#fff;font-size:22px;letter-spacing:.28em;text-transform:uppercase;font-weight:700">{{ partnerLine }}</div><div style="color:#DFBA6C;font-weight:300;font-size:64px;letter-spacing:.06em;text-transform:uppercase;line-height:1.05;margin-top:14px">{{ badgeText }}</div><div style="color:#fff;font-size:26px;line-height:1.4;margin-top:14px;text-wrap:pretty">{{ offerHeadline }}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px"><span style="color:#fff;font-size:22px;letter-spacing:.14em;text-transform:uppercase">{{ whenLine }}</span><span style="color:#DFBA6C;font-size:20px;letter-spacing:.22em;text-transform:uppercase;font-weight:700">Link in bio</span></div></div>
+        <div style="height:16px;background:linear-gradient(90deg,#000 0%,#B69141 100%)"></div>
+      </div></div>
+      <div style="display:flex;gap:8px;margin-top:10px;align-items:center"><span style="font-size:10.5px;color:#6b665e;flex:1">S1 · Instagram feed · 1080×1080</span><button onClick="{{ dlPng }}" data-a="s1" style="border:1px solid #000;background:#000;color:#fff;font-size:11px;letter-spacing:.1em;padding:7px 12px;cursor:pointer" style-hover="background:#1A1A1A">↓ PNG</button></div>
+    </div>
+    <div>
+      <div style="width:216px;height:384px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.18)"><div id="asset-s2" style="width:1080px;height:1920px;transform:scale(.2);transform-origin:top left;background:#000;position:relative;display:flex;flex-direction:column">
+        <div style="height:300px;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:18px;padding:0 64px 36px"><img src="assets/logo-horizontal-reverse.png" alt="SEROTONIN®" style="height:168px;width:auto"><span style="color:#fff;font-size:26px;letter-spacing:.3em;text-transform:uppercase;font-weight:700">{{ c.cityUp }}</span></div>
+        <div style="flex:1;background-color:#C9C7C4;background-image:{{ photoCss }};background-repeat:no-repeat;background-size:cover;background-position:{{ photoPos }};position:relative"><div style="position:absolute;left:0;right:0;bottom:0;height:400px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.9))"></div></div>
+        <div style="background:#000;padding:20px 64px 200px"><div style="color:#fff;font-size:24px;letter-spacing:.28em;text-transform:uppercase;font-weight:700">{{ partnerLine }}</div><div style="color:#DFBA6C;font-weight:300;font-size:82px;letter-spacing:.06em;text-transform:uppercase;line-height:1.05;margin-top:16px">{{ badgeText }}</div><div style="color:#fff;font-size:30px;line-height:1.4;margin-top:18px;text-wrap:pretty">{{ offerHeadline }}</div><div style="color:#fff;font-size:24px;letter-spacing:.14em;text-transform:uppercase;margin-top:26px">{{ whenLine }}</div><div style="color:#DFBA6C;font-size:22px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;margin-top:14px">Tap the link sticker to claim</div></div>
+        <div style="height:24px;background:linear-gradient(90deg,#000 0%,#B69141 100%)"></div>
+      </div></div>
+      <div style="display:flex;gap:8px;margin-top:10px;align-items:center"><span style="font-size:10.5px;color:#6b665e;flex:1">S2 · Story · 1080×1920</span><button onClick="{{ dlPng }}" data-a="s2" style="border:1px solid #000;background:#000;color:#fff;font-size:11px;letter-spacing:.1em;padding:7px 12px;cursor:pointer" style-hover="background:#1A1A1A">↓ PNG</button></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div>
+        <div style="width:360px;height:189px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.18)"><div id="asset-s3" style="width:1200px;height:630px;transform:scale(.3);transform-origin:top left;background:#000;display:flex">
+          <div style="width:560px;padding:56px 52px;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box"><img src="assets/logo-horizontal-reverse.png" alt="SEROTONIN®" style="height:44px;width:auto;align-self:flex-start"><div style="color:#fff;font-size:18px;letter-spacing:.28em;text-transform:uppercase;font-weight:700;margin-top:34px">{{ partnerLine }}</div><div style="color:#DFBA6C;font-weight:300;font-size:56px;letter-spacing:.06em;text-transform:uppercase;line-height:1.05;margin-top:12px">{{ badgeText }}</div><div style="color:#fff;font-size:22px;line-height:1.4;margin-top:14px;text-wrap:pretty">{{ offerHeadline }}</div><div style="color:#fff;font-size:18px;letter-spacing:.14em;text-transform:uppercase;margin-top:22px">{{ whenLine }}</div></div>
+          <div style="flex:1;background-color:#C9C7C4;background-image:{{ photoCss }};background-repeat:no-repeat;background-size:cover;background-position:{{ photoPos }};position:relative"><div style="position:absolute;left:0;top:0;bottom:0;width:200px;background:linear-gradient(90deg,#000,rgba(0,0,0,0))"></div></div>
+        </div></div>
+        <div style="display:flex;gap:8px;margin-top:10px;align-items:center"><span style="font-size:10.5px;color:#6b665e;flex:1">S3 · Facebook post · 1200×630</span><button onClick="{{ dlPng }}" data-a="s3" style="border:1px solid #000;background:#000;color:#fff;font-size:11px;letter-spacing:.1em;padding:7px 12px;cursor:pointer" style-hover="background:#1A1A1A">↓ PNG</button></div>
+      </div>
+      <div>
+        <div style="width:360px;height:188px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.18)"><div id="asset-s4" style="width:1920px;height:1005px;transform:scale(.1875);transform-origin:top left;background:#000;position:relative;background-image:{{ photoCss }};background-repeat:no-repeat;background-size:cover;background-position:{{ photoPos }}">
+          <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.6) 45%,rgba(0,0,0,0) 80%)"></div>
+          <div style="position:absolute;left:180px;top:170px;bottom:170px;width:900px;display:flex;flex-direction:column;justify-content:center"><img src="assets/logo-horizontal-reverse.png" alt="SEROTONIN®" style="height:60px;width:auto;align-self:flex-start"><div style="color:#fff;font-size:26px;letter-spacing:.28em;text-transform:uppercase;font-weight:700;margin-top:44px">{{ partnerLine }}</div><div style="color:#DFBA6C;font-weight:300;font-size:92px;letter-spacing:.06em;text-transform:uppercase;line-height:1.05;margin-top:16px">{{ badgeText }}</div><div style="color:#fff;font-size:34px;line-height:1.4;margin-top:20px;text-wrap:pretty">{{ offerHeadline }}</div><div style="color:#fff;font-size:26px;letter-spacing:.14em;text-transform:uppercase;margin-top:30px">{{ whenLine }} · {{ f.venue }}</div></div>
+        </div></div>
+        <div style="display:flex;gap:8px;margin-top:10px;align-items:center"><span style="font-size:10.5px;color:#6b665e;flex:1">S4 · Facebook event cover · 1920×1005 · type inside the safe area</span><button onClick="{{ dlPng }}" data-a="s4" style="border:1px solid #000;background:#000;color:#fff;font-size:11px;letter-spacing:.1em;padding:7px 12px;cursor:pointer" style-hover="background:#1A1A1A">↓ PNG</button></div>
+      </div>
+    </div>
+  </div>
+  <div style="background:#fff;border:1px solid rgba(0,0,0,.08);padding:18px 20px;margin-top:22px;max-width:760px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#856C3B;font-weight:700">C1 · Caption — paste-ready</div><button onClick="{{ noop }}" style="border:1px solid #000;background:#000;color:#fff;font-size:11px;letter-spacing:.08em;padding:6px 11px;cursor:pointer" style-hover="background:#1A1A1A">Copy all</button></div>
+    <textarea rows="6" value="{{ caption }}" onInput="{{ noop }}" style="margin-top:12px;font-size:12.5px"></textarea>
+    <div style="font-size:10.5px;color:#6b665e;margin-top:6px">Local hashtags come from the center's city — never generic.</div>
+  </div>
+  </sc-if>
+</div>
+
+<!-- 08 EXTRAS -->
+<div id="sec-08" data-screen-label="08 Playbook extras" style="margin-top:56px">
+  <div style="border-bottom:2px solid #000;padding-bottom:12px">
+    <div style="font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#856C3B;font-weight:700">08 · Playbook extras</div>
+    <div style="font-weight:300;font-size:27px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px">Before you walk in</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:20px">
+    <sc-for list="{{ extras }}" as="x" hint-placeholder-count="3"><div style="background:#fff;border:1px solid rgba(0,0,0,.08);padding:16px 18px;font-size:12.5px;line-height:1.55;border-top:3px solid #B69141">{{ x }}</div></sc-for>
+    <sc-if value="{{ hasInCenter }}" hint-placeholder-val="{{ false }}"><div style="background:#000;color:#fff;padding:16px 18px;font-size:12.5px;line-height:1.55;display:flex;flex-direction:column;gap:12px;justify-content:space-between"><span>This event idea is an in-center event — the invitation, emails and SMS live in the sister kit.</span><a href="https://serotonin-in-center-events.netlify.app/" style="color:#DFBA6C;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:10.5px">Build this in the In-Center Event Kit ›</a></div></sc-if>
+  </div>
+</div>
+
+
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ================= COMPLIMENTARY CARDS ================= -->
+<sc-if value="{{ tabCards }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Complimentary Cards" style="padding-top:30px">
+  <div style="background:#000;color:#fff;padding:14px 18px;font-size:12.5px;line-height:1.5;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="color:#DFBA6C;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:10.5px">Offsite rule</span>Never inject at an offsite event. A B-12 shot requires a Good Faith Exam. Advertise it free, hand the card, redeem in center.</div>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:18px;border-bottom:2px solid #000;padding-bottom:12px;margin-top:24px;flex-wrap:wrap">
+    <div>
+      <div style="font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#856C3B;font-weight:700">Complimentary Cards · {{ c.loc }}</div>
+      <div style="font-weight:300;font-size:27px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px">The five giveaways</div>
+    </div>
+    <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+      <div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#856C3B;font-weight:700">3.5×2 in business card</div>
+      <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#000;font-weight:700"><input type="checkbox" checked="{{ cutLines }}" onChange="{{ toggleCutLines }}" style="width:16px;accent-color:#856C3B">Printer cut lines</label>
+      <div style="font-size:11px;color:#6b665e;max-width:260px;line-height:1.5">Adds 0.125" bleed, crop marks and trim guides to the card file for your local print shop.</div>
+      <div style="font-size:12px;color:#6b665e;flex:1 1 100%;line-height:1.5">No QR on these. Write the expiration in by hand, always under two weeks — a printed date kills the whole batch on one day.</div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:22px;margin-top:20px">
+    <sc-for list="{{ compCards }}" as="k" hint-placeholder-count="5">
+      <div>
+        <div style="width:{{ cardW }}px;height:{{ cardH }}px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.18)"><div id="asset-card-{{ k.id }}" style="width:720px;height:432px;transform:scale({{ cardScale }});transform-origin:top left;background:#FBFAF7;color:#000;position:relative;box-sizing:border-box;padding:24px 34px 22px;display:flex;flex-direction:column">
+          <div style="position:absolute;right:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#856C3B 0%,#DFBA6C 50%,#856C3B 100%)"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><img src="assets/logo-horizontal.png" alt="SEROTONIN®" style="height:42px;width:auto;display:block"><span style="font-size:15px;letter-spacing:.3em;font-weight:700;text-transform:uppercase">{{ c.cityUp }}</span></div>
+          <div style="height:1px;background:#000;margin-top:12px"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:20px;flex:1">
+            <div style="flex:1;min-width:0">
+              <div style="font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#856C3B;font-weight:700">A gift from Serotonin</div>
+              <div style="font-weight:700;font-size:40px;line-height:1;letter-spacing:.01em;margin-top:8px;text-transform:uppercase">Complimentary</div>
+              <div style="font-weight:700;font-size:34px;line-height:1.05;letter-spacing:.01em;text-transform:uppercase;background:linear-gradient(90deg,#856C3B 0%,#DFBA6C 45%,#B69141 100%);-webkit-background-clip:text;background-clip:text;color:transparent">{{ k.service }}</div>
+              <div style="font-size:16px;line-height:1.35;margin-top:10px;color:#000;font-weight:300">{{ k.sub }}</div>
+            </div>
+            <div style="width:112px;height:129px;position:relative;flex-shrink:0"><div style="position:absolute;inset:0;background:linear-gradient(135deg,#856C3B 0%,#DFBA6C 42%,#B69141 70%,#856C3B 100%);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"></div><div style="position:absolute;inset:5px;background:#FBFAF7;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 16px;box-sizing:border-box"><span style="font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;line-height:1.15">{{ k.badge }}</span></div></div>
+          </div>
+          <div style="height:1px;background:#000;margin-top:18px"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px">
+            <div style="background:#EFEEEE;padding:12px 12px 10px"><div style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#6b665e;font-weight:700">Expires</div><div style="height:1px;background:#b8b2a8;margin-top:22px"></div></div>
+            <div style="background:#EFEEEE;padding:12px 12px 10px"><div style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#6b665e;font-weight:700">Approved by</div><div style="height:1px;background:#b8b2a8;margin-top:22px"></div></div>
+          </div>
+          <div style="font-size:12.5px;color:#856C3B;font-weight:700;margin-top:10px;letter-spacing:.01em">{{ c.address }}, {{ c.cityStateZip }} · {{ c.printPhone }} · {{ c.email }}</div>
+          <div style="font-size:11.5px;color:#6b665e;line-height:1.45;margin-top:5px">{{ cardLegal }}</div>
+        </div></div>
+        <div style="display:flex;gap:8px;margin-top:10px;align-items:center"><span style="font-size:10.5px;color:#6b665e;flex:1">{{ k.service }} · {{ cardSizeLabel }}</span><button onClick="{{ dlPdf }}" data-a="card-{{ k.id }}" style="border:1px solid #000;background:#000;color:#fff;font-size:11px;letter-spacing:.1em;padding:7px 12px;cursor:pointer" style-hover="background:#1A1A1A">↓ Card PDF{{ cutSuffix }}</button></div>
+      </div>
+    </sc-for>
+    <div style="border:1px solid #B69141;background:#fff;padding:20px;display:flex;flex-direction:column;gap:10px;justify-content:center;min-height:200px">
+      <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#856C3B;font-weight:700">Add a 6th card</div>
+      <div><label>Service name</label><input value="{{ cc.service }}" onInput="{{ onCustomCard }}" data-k="service" placeholder="Hydrafacial Add-On"></div>
+      <div><label>Sub-line</label><input value="{{ cc.sub }}" onInput="{{ onCustomCard }}" data-k="sub" placeholder="Glow in twenty minutes."></div>
+      <div><label>Badge label</label><input value="{{ cc.badge }}" onInput="{{ onCustomCard }}" data-k="badge" placeholder="GLOW"></div>
+      <div style="font-size:10.5px;color:#6b665e;line-height:1.5">{{ ccNote }}</div>
+    </div>
+  </div>
+  <sc-if value="{{ hbotHidden }}" hint-placeholder-val="{{ false }}"><div style="margin-top:16px;font-size:12px;color:#6b665e">The HBOT Session card is hidden — {{ c.loc }} doesn't have a hyperbaric chamber.</div></sc-if>
+</div>
+</sc-if>
+
+<!-- ================= CHECKLIST ================= -->
+<sc-if value="{{ tabCheck }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Event Prep Checklist" style="padding-top:30px">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:18px;border-bottom:2px solid #000;padding-bottom:12px;flex-wrap:wrap">
+    <div>
+      <div style="font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#856C3B;font-weight:700">Event Prep Checklist</div>
+      <div style="font-weight:300;font-size:27px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px">Your event preparedness guide</div>
+    </div>
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:8px"><label style="margin:0">Lead goal</label><input type="number" value="{{ f.leadGoal }}" onInput="{{ onField }}" data-k="leadGoal" style="width:70px"></div>
+      <div style="font-size:12px;color:#000"><b>{{ goals.sv }}</b> SeroVitals360 paid · <b>{{ goals.body }}</b> Body Sculpt consults · <b>{{ goals.svc }}</b> services sold</div>
+      <x-import component-from-global-scope="SerotoninCentersDesignSystem_e6be59.Button" variant="onLight" size="sm" hint-size="auto,40px">⬇ Print checklist (PDF)</x-import>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:20px">
+    <sc-for list="{{ checklist }}" as="sec" hint-placeholder-count="6">
+      <div style="background:#fff;border:1px solid rgba(0,0,0,.08);padding:16px 18px">
+        <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#856C3B;font-weight:700;border-bottom:1px solid #B69141;padding-bottom:8px">{{ sec.title }}</div>
+        <sc-for list="{{ sec.items }}" as="it" hint-placeholder-count="5"><label style="display:flex;gap:10px;align-items:flex-start;margin:10px 0 0;cursor:pointer;font-size:12.5px;letter-spacing:0;text-transform:none;font-weight:400;color:#000;line-height:1.45"><input type="checkbox" checked="{{ it.done }}" onChange="{{ toggleCheck }}" data-k="{{ it.k }}" style="margin-top:2px">{{ it.t }}</label></sc-for>
+      </div>
+    </sc-for>
+  </div>
+  <div style="background:#fff;border:1px solid rgba(0,0,0,.08);padding:18px 20px;margin-top:22px">
+    <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#856C3B;font-weight:700">Event Goal &amp; Result Sheet — page 2</div>
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;margin-top:12px;font-size:12px;border-top:1px solid #000">
+      <div style="padding:8px 0;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:10px">Measure</div><div style="padding:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:10px;background:#EFEEEE">Goal</div><div style="padding:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:10px">Actual</div>
+      <sc-for list="{{ goalRows }}" as="r" hint-placeholder-count="9"><div style="padding:9px 0;border-top:1px solid rgba(0,0,0,.1)">{{ r.m }}</div><div style="padding:9px 8px;border-top:1px solid rgba(0,0,0,.1);background:#EFEEEE;font-weight:700">{{ r.g }}</div><div style="padding:9px 8px;border-top:1px solid rgba(0,0,0,.1);color:#b8b2a8">____</div></sc-for>
+    </div>
+    <div style="font-size:11px;color:#6b665e;margin-top:10px">Cost per lead: $8–$15 ideal; up to $22–$25 when the event produces bookings and payments on site.</div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ================= SAVED TEMPLATES ================= -->
+<sc-if value="{{ tabSaved }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Saved Custom Templates" style="padding-top:30px">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:18px;border-bottom:2px solid #000;padding-bottom:12px;flex-wrap:wrap">
+    <div>
+      <div style="font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#856C3B;font-weight:700">Saved Custom Templates</div>
+      <div style="font-weight:300;font-size:27px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px">Shared by every center</div>
+    </div>
+    <input value="" onInput="{{ noop }}" placeholder="Search templates…" style="width:260px">
+  </div>
+  <div style="background:#fff;border:1px solid rgba(0,0,0,.08);margin-top:20px">
+    <div style="display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr 1fr auto;gap:12px;padding:12px 18px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#856C3B;border-bottom:1px solid rgba(0,0,0,.1)"><span>Template name</span><span>Outreach type</span><span>Created by</span><span>Created</span><span>Last revised</span><span></span></div>
+    <sc-for list="{{ saved }}" as="s" hint-placeholder-count="3">
+      <div style="display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr 1fr auto;gap:12px;padding:14px 18px;font-size:12.5px;align-items:center;border-bottom:1px solid rgba(0,0,0,.06)" style-hover="background:#EFEEEE">
+        <a href="#sec-01" onClick="{{ openSaved }}" data-v="{{ s.id }}" style="font-weight:700;color:#000">{{ s.name }}<span style="margin-left:8px;font-size:8.5px;letter-spacing:.16em;color:#DFBA6C;background:#000;padding:3px 6px;font-weight:700">{{ s.mode }}</span></a>
+        <span>{{ s.type }}</span><span>{{ s.by }}</span><span style="color:#6b665e">{{ s.created }}</span><span style="color:#6b665e">{{ s.revised }}</span>
+        <div style="display:flex;gap:6px"><button onClick="{{ openSaved }}" data-v="{{ s.id }}" style="border:1px solid #000;background:#000;color:#fff;font-size:10.5px;letter-spacing:.08em;padding:6px 10px;cursor:pointer" style-hover="background:#1A1A1A">Open</button><button onClick="{{ dupSaved }}" data-v="{{ s.id }}" style="border:1px solid #000;background:#fff;color:#000;font-size:10.5px;letter-spacing:.08em;padding:6px 10px;cursor:pointer" style-hover="background:#F6EDDC">Duplicate</button></div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="background:#F6EDDC;padding:14px 16px;font-size:12px;line-height:1.55;margin-top:16px;max-width:760px"><b>Edit vs. copy.</b> Opening a saved template and changing a template setting prompts: "This is {Template}, created by {Center}. Edit the original (everyone sees your changes) or Save a copy for yourself?" Exporting, changing your center, QR, partner logo, photo framing or this run's offer never prompts — those are <b>This visit</b>, not <b>Template settings</b>.</div>
+</div>
+</sc-if>
+
+<!-- ================= RESOURCES ================= -->
+<sc-if value="{{ tabRes }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Resources" style="padding-top:30px">
+  <div style="border-bottom:2px solid #000;padding-bottom:12px">
+    <div style="font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#856C3B;font-weight:700">Resources</div>
+    <div style="font-weight:300;font-size:27px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px">Links the field team needs</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:20px">
+    <sc-for list="{{ resources }}" as="r" hint-placeholder-count="6">
+      <a href="{{ r.href }}" style="background:#fff;border:1px solid rgba(0,0,0,.08);padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#000;border-top:3px solid #B69141" style-hover="text-decoration:none;border-color:#B69141;color:#000"><span style="font-weight:700;font-size:13px">{{ r.name }} ›</span><span style="font-size:11.5px;color:#6b665e;line-height:1.5">{{ r.note }}</span><span style="font-size:10px;letter-spacing:.12em;color:#856C3B;text-transform:uppercase">{{ r.tag }}</span></a>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<div style="margin-top:44px;padding-top:16px;border-top:1px solid rgba(0,0,0,.14);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;color:#6b665e"><span>Kit v0.1 · templates pre-approved as a system — only free-text edits need corporate review</span><span style="letter-spacing:.2em;text-transform:uppercase;color:#856C3B">Serotonin Centers</span></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    tab: 'kit', centerId: 'winter-park', tplId: 'gyms', badge: 'hex', pp: {}, cardSize: '3x5', amenOverride: {}, checks: {},
+    f: { ghl: 'https://link.serotonin-antiaging.com/widget/form/wp-crunch-sept', utm: true, qr: true,
+      offerA: true, offerB: true, aHead: 'Enter to win', aDetail: '$500 off Body Sculpting.', aValue: '$500 value',
+      bHead: '20% off', bDetail: 'Your first month of Hormone Replacement Therapy — everyone who scans.', bValue: '',
+      urg: 'today', urgDate: '2026-09-30', urgN: 20,
+      partnerName: 'Crunch Fitness', logo: false, treat: 'auto', eventName: 'Member Wellness Night', venue: 'Crunch Fitness Winter Park', eventDate: '2026-09-10', start: '17:00', end: '20:00', isPublic: true,
+      photo: 'gym-group-class', focusX: 50, focusY: 30, zoom: 100, printFriendly: false, leadGoal: 40 }
+  };
+  setF(k, v) { this.setState(s => ({ dirty: true, f: Object.assign({}, s.f, { [k]: v }) })); }
+  leaveKit(next) {
+    const s = this.state;
+    const inProgress = s.tplId && s.dirty && !(s.viewing && !s.viewing.mine);
+    if (inProgress) { this.setState({ savePrompt: { next, center: '', event: s.f.eventName || s.f.partnerName || '' } }); return; }
+    this.setState(Object.assign({ viewing: null, tplId: '', dirty: false }, next)); window.scrollTo(0, 0);
+  }
+  blobUrl(dataUrl) {
+    if (!dataUrl || !dataUrl.startsWith('data:')) return dataUrl;
+    this._blobs = this._blobs || new Map();
+    if (this._blobs.has(dataUrl)) return this._blobs.get(dataUrl);
+    const m = dataUrl.match(/^data:([^;,]+)?(;base64)?,(.*)$/); let blob;
+    try { const bin = m[2] ? atob(m[3]) : decodeURIComponent(m[3]); const arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i); blob = new Blob([arr], { type: m[1] || 'application/octet-stream' }); } catch (e) { return dataUrl; }
+    const u = URL.createObjectURL(blob); this._blobs.set(dataUrl, u); return u;
+  }
+  fileName(base, ext) {
+    const f = this.state.f; const c = (window.OUTREACH.CENTERS.find(x => x.id === this.state.centerId) || {}).loc || 'center';
+    return ('Serotonin-' + c + '-' + (f.partnerName || f.eventName || 'outreach') + '-' + base).replace(/[^a-z0-9-]+/gi, '-').replace(/-+/g, '-') + '.' + ext;
+  }
+  async exportAsset(id, fmt) {
+    const node = document.getElementById('asset-' + id); if (!node) { alert('Piece not found on this page.'); return; }
+    if (!this.state.f.qr && /^p|^card/.test(id)) { alert('Add the GHL QR code in step 02 before exporting print pieces.'); return; }
+    if (!window.html2canvas) { alert('Export library is still loading — try again in a moment.'); return; }
+    this.setState({ exporting: 'Rendering ' + id.toUpperCase() + '…' });
+    try {
+      const w = node.offsetWidth, hh = node.offsetHeight;
+      const isCard = /^card/.test(id); const isPrint = /^p|^card/.test(id);
+      const inW0 = isCard ? 3.5 : w / 72, inH0 = isCard ? 2 : hh / 72;
+      const scale = isCard ? 300 * 3.5 / w : isPrint ? 300 / 72 : 2;
+      const wrap = document.createElement('div'); wrap.style.cssText = 'position:fixed;left:0;top:0;width:' + w + 'px;height:' + hh + 'px;overflow:hidden;z-index:-1;opacity:0;pointer-events:none';
+      const clone = node.cloneNode(true); clone.style.transform = 'none'; clone.id = ''; wrap.appendChild(clone); document.body.appendChild(wrap);
+      [clone].concat(Array.from(clone.querySelectorAll('*'))).forEach(el => { const cs = getComputedStyle(el); if (cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text') { el.style.background = 'none'; el.style.webkitTextFillColor = '#B69141'; el.style.color = '#B69141'; } });
+      await new Promise(r => setTimeout(r, 60));
+      const canvas = await window.html2canvas(clone, { scale, useCORS: true, backgroundColor: null, width: w, height: hh, logging: false });
+      wrap.remove();
+      if (fmt === 'png') {
+        const a = document.createElement('a'); a.download = this.fileName(id, 'png'); a.href = canvas.toDataURL('image/png'); a.click();
+      } else {
+        const JS = window.jspdf && window.jspdf.jsPDF; if (!JS) throw new Error('PDF library not loaded');
+        const cut = isCard && this.state.cutLines; const bleed = cut ? .125 : 0, mark = cut ? .25 : 0;
+        const inW = inW0 + 2 * (bleed + mark), inH = inH0 + 2 * (bleed + mark);
+        const pdf = new JS({ orientation: inW > inH ? 'landscape' : 'portrait', unit: 'in', format: [inW, inH] });
+        const img = canvas.toDataURL('image/jpeg', .95);
+        if (cut) {
+          // bleed: stretch the art 0.125" past trim on every side, then crop marks outside the bleed
+          pdf.addImage(img, 'JPEG', mark, mark, inW0 + 2 * bleed, inH0 + 2 * bleed);
+          const x0 = mark + bleed, y0 = mark + bleed, x1 = x0 + inW0, y1 = y0 + inH0, g = .0625, L = mark - g;
+          pdf.setDrawColor(0); pdf.setLineWidth(.004);
+          [[x0, y0, -1, -1], [x1, y0, 1, -1], [x0, y1, -1, 1], [x1, y1, 1, 1]].forEach(([x, y, sx, sy]) => { pdf.line(x, y + sy * g, x, y + sy * (g + L)); pdf.line(x + sx * g, y, x + sx * (g + L), y); });
+          pdf.setFontSize(6); pdf.setTextColor(120); pdf.text('Trim 3.5 × 2 in · bleed 0.125 in · ' + this.fileName(id, 'pdf'), mark, inH - .08);
+        } else pdf.addImage(img, 'JPEG', 0, 0, inW, inH);
+        pdf.save(this.fileName(id, 'pdf'));
+      }
+    } catch (err) { console.error(err); alert('Export failed: ' + err.message); }
+    this.setState({ exporting: null });
+  }
+  exportSave() {
+    const s = this.state; const data = { kit: 'connect2close', v: 1, saved: new Date().toISOString(), state: { centerId: s.centerId, tplId: s.tplId, badge: s.badge, pp: s.pp, cardSize: s.cardSize, amenOverride: s.amenOverride, checks: s.checks, customServices: s.customServices || [], customCard: s.customCard || null, cutLines: !!s.cutLines, uploads: s.uploads || [], f: s.f } };
+    const a = document.createElement('a'); a.download = this.fileName('save', 'json'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' })); a.click();
+  }
+  restoreSave(e) {
+    const file = e.target.files && e.target.files[0]; if (!file) return; const inp = e.target;
+    const r = new FileReader();
+    r.onload = () => { try { const d = JSON.parse(r.result); if (!d || d.kit !== 'connect2close' || !d.state) throw new Error('not a Connect2Close save file'); this.setState(Object.assign({ tab: 'kit', dirty: true, viewing: null }, d.state)); } catch (err) { alert('Could not restore: ' + err.message); } inp.value = ''; };
+    r.readAsText(file);
+  }
+  onQrFile(e) {
+    const inp = e.target; const file = inp.files && inp.files[0]; if (!file) return;
+    const r = new FileReader();
+    r.onload = () => { this.setState(s => ({ dirty: true, f: Object.assign({}, s.f, { qr: true, qrData: r.result, qrName: file.name }) })); inp.value = ''; };
+    r.readAsDataURL(file);
+  }
+  loadTpl(id) {
+    const D = window.OUTREACH; const t = D.TEMPLATES.find(x => x.id === id); if (!t) return;
+    const lib = this.libFor(id);
+    const patch = { photo: lib[0] ? lib[0].id : '', isPublic: t.social === true, focusX: 50, focusY: 30, zoom: 100, ghl: '', qr: false, qrData: '', qrName: '' };
+    if (id !== 'gyms') Object.assign(patch, { aHead: t.a.head, aDetail: t.a.detail, aValue: t.a.value, bHead: t.b.head, bDetail: t.b.detail, bValue: t.b.value, urg: t.urgency.kind, urgN: t.urgency.n || 20, partnerName: '', eventName: '', venue: '' });
+    this.setState(s => ({ tplId: id, dirty: false, pp: {}, f: Object.assign({}, s.f, patch) }));
+  }
+  libFor(id) {
+    const ups = (this.state.uploads || []).map((u, i) => ({ id: 'upload:' + i, label: 'Your photo ' + (i + 1), src: u }));
+    return ups.concat(this.libBase(id));
+  }
+  libBase(id) { this._lib = this._lib || {}; return this._lib[id] || (this._lib[id] = this._libBase(id)); }
+  _libBase(id) {
+    const gym = ['group-class','women-smiling','kettlebell-plank','battle-ropes','mountain-climber','dumbbell-hand','woman-portrait','runner-man','yoga-class','thumbs-up','stretching','dumbbell-rack','flatlay'].map(n => ({ id: 'gym-' + n, label: n.replace(/-/g, ' ') }));
+    const women = ['mixer-wine','high-five','speaker-applause','brick-loft','mentor-handshake','evening-mixer','orange-blazer','handshake-blazer','handshake-grey'].map(n => ({ id: 'women-' + n, label: n.replace(/-/g, ' ') }));
+    const apt = ['agent-tour-highrise','woman-keys','couple-window','couple-sofa-overhead','woman-tablet-sofa','woman-curtains-city','man-doorway-welcome','private-residences-sign','exterior-balconies','man-lobby-walk','man-concrete-suite','woman-curtain-profile','elevator','lobby-blur'].map(n => ({ id: 'apt-' + n, label: n.replace(/-/g, ' ') }));
+    if (id === 'gyms') return gym; if (id === 'women') return women; if (id === 'apartments') return apt;
+    if (id === 'ortho') return ['doctor-xray-desk','pt-consult-standing','shoulder-mobility','ankle-exam','tablet-scan-review','ankle-model-consult','doctors-clipboard','shoulder-pain-consult','knee-pain-gym','ultrasound-knee','knee-xray-glow','spine-glow'].map(n => ({ id: 'ortho-' + n, label: n.replace(/-/g, ' ') })).concat(['doctor-reception-tablet','surgeon-or-lights','surgeon-goggles-or','surgeon-pov-lamp'].map(n => ({ id: 'plastic-' + n, label: 'plastic · ' + n.replace(/-/g, ' ') })));
+    if (id === 'corporate') return ['team-standing-laptop','whiteboard-presentation','woman-tablet-window','man-tablet-window','team-high-five','boardroom-overhead','open-office-glass','woman-arms-crossed-office','laptops-workshop-row','team-huddle-sunlit','woman-laptop-exterior','lobby-commuters-blur','lobby-suits-blur'].map(n => ({ id: 'corp-' + n, label: n.replace(/-/g, ' ') }));
+    if (id === 'bridal') return ['bridesmaids-laughing','bride-mother-mirror','bride-mirror-back','bride-twirl-boutique','boutique-showroom','bride-ballgown-salon','gown-window-light','bridesmaids-blue-bouquets','bridal-party-blush','couple-confetti','reception-tent-lights','couple-reception-roses','ring-exchange-hands','rings-satin','gowns-on-rack','gowns-lace-rack','gown-hanger-florals'].map(n => ({ id: 'bridal-' + n, label: n.replace(/-/g, ' ') }));
+    if (id === 'golf') return ['couple-golf-cart','pickleball-high-five','tennis-doubles-laughing','couple-fairway-sunset','golfer-sunset-drive','golfer-swing-lake','couple-golf-dusk','tennis-players-court','ball-iron-fairway','driver-ball-tee'].map(n => ({ id: 'golf-' + n, label: n.replace(/-/g, ' ') }));
+    if (id === 'nonprofit') return ['volunteer-clipboard-drive','race-women-bibs','charity-run-group','volunteer-food-drive','gala-lights','hands-stacked','outstretched-hand','hands-heart'].map(n => ({ id: 'nonprofit-' + n, label: n.replace(/-/g, ' ') }));
+    if (id === 'salons') return ['stylist-client-laughing','barber-client-smiling','stylist-consult-chair','barber-fade-scissors','barber-clipper-portrait','beard-trim-comb','brunette-waves-portrait','blonde-waves-portrait','shampoo-basin','scissors-closeup','barber-pole-sign','barber-chairs-row','barbershop-interior-blur'].map(n => ({ id: 'salon-' + n, label: n.replace(/-/g, ' ') }));
+    if (id === 'mealprep') return ['doorstep-delivery-smile','kitchen-packing-containers','chicken-veg-trays','trays-gloved-hand','delivery-boxes-hallway'].map(n => ({ id: 'mealprep-' + n, label: n.replace(/-/g, ' ') }));
+    if (id === 'realestate') return ['agent-tablet-golden-hour','agents-handshake','keys-closing-table','agent-front-of-home','agent-modern-home','team-tablet-listings','agent-sold-sign','keys-handoff-agreement','man-estate-sunset','agent-phone-city','sold-sign-house'].map(n => ({ id: 're-' + n, label: n.replace(/-/g, ' ') }));
+    if (id === 'custom') { const seen = new Set(); return window.OUTREACH.TEMPLATES.filter(t => t.id !== 'custom').reduce((a, t) => a.concat(this.libBase(t.id)), []).filter(p => p.id && !seen.has(p.id) && seen.add(p.id)); }
+    return [];
+  }
+  fmtDate(iso, wd) { if (!iso) return ''; const d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString('en-US', wd ? { weekday: 'long', month: 'long', day: 'numeric' } : { month: 'short', day: 'numeric' }); }
+  fmtTime(t) { if (!t) return ''; const [h, m] = t.split(':').map(Number); const ap = h >= 12 ? 'PM' : 'AM'; const hh = ((h + 11) % 12) + 1; return hh + (m ? ':' + String(m).padStart(2, '0') : '') + ' ' + ap; }
+  renderVals() {
+    const D = window.OUTREACH || { CENTERS: [], TEMPLATES: [], SERVICE_GROUPS: [], COMP_CARDS: [], SAVED_TEMPLATES: [], LEGAL: '', CARD_LEGAL: '', POSITIONING: '', TAGLINE: '' };
+    const s = this.state, f = s.f;
+    const G = '#B69141', GD = '#856C3B';
+    const c0 = D.CENTERS.find(x => x.id === s.centerId) || null;
+    const am = c0 ? Object.assign({ hbot: c0.hbot, emsculpt: c0.emsculpt, coolsculpt: c0.coolsculpt, iv: c0.iv }, s.amenOverride) : { hbot: false, emsculpt: true, coolsculpt: false, iv: true };
+    const device = am.emsculpt && am.coolsculpt ? 'EmSculpt NEO® or CoolSculpting®' : am.coolsculpt ? 'CoolSculpting®' : 'EmSculpt NEO®';
+    const core = ['Hormone Optimization Therapy', 'Medical Weight Loss', 'Red Light Therapy', 'Hair Restoration Treatments', 'Facial Balancing & Fillers', 'Botox®', 'Microneedling', 'Chemical Peels', 'Hydrafacial', 'Hydrascalp', 'Peptide Therapy', 'Nutraceuticals'];
+    const coreOff = core.filter(n => s.amenOverride['core:' + n] === false);
+    const sub = str => (str || '').replace(/\{device\}/g, device).replace(/\{hbot\+\}/g, am.hbot ? 'HBOT + ' : '');
+    const c = c0 ? Object.assign({}, c0, { display: 'Serotonin Centers — ' + c0.loc, cityUp: (c0.loc + ', ' + c0.state).toUpperCase() }) : { loc: '—', cityUp: '', address: '', cityStateZip: '', phone: '', printPhone: '', email: '', instagram: '', web: '', facebook: '', display: '' };
+    const tpl = D.TEMPLATES.find(x => x.id === s.tplId) || { name: '', n: '', mode: '', audience: '', script: [], questions: [], get: '', extras: [], id: '' };
+    const hasTpl = !!tpl.id, hasCenter = !!c0;
+    const nav = [['00', 'Pick your outreach type', '#sec-00'], ['01', 'Your Center', '#sec-01'], ['02', 'Lead capture', '#sec-02'], ['03', 'Your offer', '#sec-03'], ['04', 'Partner / host', '#sec-04'], ['05', 'Hero photo', '#sec-05'], ['06', 'The Print Shop', '#sec-06'], ['07', 'The Social Club', '#sec-07'], ['08', 'Playbook extras', '#sec-08']];
+    const qrOk = !!f.qr;
+    // offers
+    const aOn = f.offerA, bOn = f.offerB;
+    const aLine = sub(f.aHead + ' ' + f.aDetail.replace(/\.$/, '')), bLine = sub(f.bHead + ' ' + f.bDetail.replace(/\.$/, ''));
+    const primary = aOn ? aLine : bLine;
+    const hasSecond = aOn && bOn;
+    const badgeText = aOn ? f.aHead : f.bHead;
+    const offerFigure = (bOn ? f.bHead : f.aHead);
+    // urgency
+    const urgMap = { today: 'Today only at ' + (f.partnerName || 'the event'), limited: 'Only ' + f.urgN + ' available', expires: 'Offer expires ' + this.fmtDate(f.urgDate), reserve: 'Reserve by ' + this.fmtDate(f.urgDate), rsvp: 'RSVP by ' + this.fmtDate(f.urgDate), redeem: 'Redeem within 30 days' };
+    const urgencyLine = urgMap[f.urg] || urgMap.expires;
+    const urgOpts = [
+      { id: 'expires', label: 'Expires ______', type: 'date', k: 'urgDate', val: f.urgDate, w: 150, ph: '', preview: urgMap.expires, on: f.urg === 'expires' },
+      { id: 'limited', label: 'Limited to ______ available', type: 'number', k: 'urgN', val: f.urgN, w: 70, ph: '20', preview: urgMap.limited, on: f.urg === 'limited' },
+      { id: 'today', label: 'Today only at {event}', type: 'text', k: 'partnerName', val: f.partnerName, w: 150, ph: 'Partner', preview: urgMap.today, on: f.urg === 'today' }
+    ];
+    // photo
+    const purl = id => { if (!id) return 'none'; if (id.startsWith('upload:')) { const u = (s.uploads || [])[+id.slice(7)]; return u ? "url('" + this.blobUrl(u) + "')" : 'none'; } return "url('assets/photos-jpg/" + id + ".jpg')"; };
+    const turl = id => (id && !id.startsWith('upload:')) ? "url('assets/photos-thumb/" + id + ".jpg')" : purl(id);
+    const lib = this.libFor(s.tplId).map(p => Object.assign({}, p, { css: turl(p.id), bw: p.id === f.photo ? '3px' : '1px', bc: p.id === f.photo ? G : 'transparent' }));
+    const photoCss = purl(f.photo);
+    const photoPos = f.focusX + '% ' + f.focusY + '%';
+    const piece = k => { const o = s.pp[k] || {}; const ph = o.photo !== undefined ? o.photo : f.photo; const fx = o.focusX !== undefined ? o.focusX : f.focusX; const fy = o.focusY !== undefined ? o.focusY : f.focusY;
+      const mult = { p1: 1, p2: 1, p3: .8, p4: .55 }[k] || 1; const ovDefault = partnerLine + '\n' + whenLine; const ovTextRaw = o.ovText || ''; const ovFzRaw = o.ovFz !== undefined ? o.ovFz : 11; const ox = o.ovX !== undefined ? o.ovX : 5, oy = o.ovY !== undefined ? o.ovY : 93; const ovColorId = o.ovColor || 'white';
+      return { photoCss: purl(ph), photoPos: fx + '% ' + fy + '%', focusX: fx, focusY: fy, inhouse: !!o.inhouse, ground: o.inhouse ? '#fff' : '#FBFAF7', custom: o.photo !== undefined || o.focusX !== undefined || o.focusY !== undefined,
+        ovOn: o.ovOn !== undefined ? o.ovOn : true, ovTextRaw, ovDefault, ovText: ovTextRaw || ovDefault, ovFzRaw, ovFz: Math.round(ovFzRaw * mult * 10) / 10, ovX: ox, ovY: oy, ovTf: 'translate(-' + ox + '%,-' + oy + '%)', ovAlign: ox < 34 ? 'left' : ox > 66 ? 'right' : 'center', ovColor: ovColorId === 'black' ? '#000' : '#fff',
+        ovColors: [{ id: 'white', label: 'White' }, { id: 'black', label: 'Black' }].map(c => ({ id: c.id, label: c.label, bd: c.id === ovColorId ? G : '#C9C7C4', bg: c.id === ovColorId ? '#000' : '#fff', fg: c.id === ovColorId ? '#DFBA6C' : '#000' })),
+        library: lib.map(p => Object.assign({}, p, { css: p.css, bw: p.id === ph ? '3px' : '1px', bc: p.id === ph ? G : 'transparent' })) }; };
+    const setPP = (k, patch) => this.setState(st => ({ pp: Object.assign({}, st.pp, { [k]: Object.assign({}, st.pp[k] || {}, patch) }) }));
+    // event
+    const whenLine = f.eventDate ? this.fmtDate(f.eventDate, true) + (f.start ? ' · ' + this.fmtTime(f.start) + '–' + this.fmtTime(f.end) : '') : '';
+    const partnerLine = f.partnerName ? 'Hosted with ' + f.partnerName : 'Serotonin Centers ' + c.loc;
+    const socialOn = !!(f.isPublic && f.eventDate && (f.eventName || f.venue));
+    const tag = '';
+    const cityTag = (c.city || '').replace(/[^A-Za-z]/g, '');
+    const caption = socialOn ? "We're coming to " + f.eventName + ' at ' + f.venue + ' on ' + this.fmtDate(f.eventDate, true) + ' — stop by from ' + this.fmtTime(f.start) + '–' + this.fmtTime(f.end) + ' and ' + (aOn ? aLine.charAt(0).toLowerCase() + aLine.slice(1) : '') + (hasSecond ? ' · everyone gets ' + sub(f.bHead + ' ' + f.bDetail.replace(/\.$/, '')).toLowerCase() : (bOn && !aOn ? bLine.toLowerCase() : '')) + '. Skip the line: fill out the form now → ' + f.ghl + tag + '. ' + urgencyLine + '. Restrictions apply · 18+ · first-time visitors. #' + cityTag + 'Wellness #' + cityTag + (c.state || '') + ' #SerotoninCenters #LookBetterFeelBetterFunctionBetter' : '';
+    // checklist
+    const lg = +f.leadGoal || 0, goals = { sv: Math.round(lg * .25), body: Math.round(lg * .1), svc: Math.round(lg * .1) };
+    const mk = (title, items) => ({ title, items: items.map((t, i) => { const k = title.slice(0, 6) + i; return { t, k, done: !!s.checks[k] }; }) });
+    const checklist = [
+      mk('Before you book — the four answers', ['What service are we promoting? Be specific — "SeroVitals360," not "wellness."', 'Who are we trying to reach?', 'What questions will we ask? ' + (tpl.questions[0] || ''), 'What does success look like? ' + lg + ' leads → ' + goals.sv + ' SV360 paid · ' + goals.body + ' consults · ' + goals.svc + ' services sold', 'Goal entered in the Connect2Close tracker first', 'Event booked in Zenoti under the right CO block']),
+      mk('Build the assets — this kit', ['Center info confirmed', 'GHL form + QR tested', 'Offer + urgency set', 'Partner logo / name added', 'Table sign printed', 'Flyers / cards printed (count)', 'Social posted (public events)', 'Complimentary cards printed']),
+      mk('Pack the outreach kit', ['$500 Body Sculpting vouchers (20–30)', 'SeroVitals360 handouts', 'Success Menus (one per stop)', '$50 Off Take-One cards', 'iPad with center video or 7 images — under 1 minute, tested', 'The five Complimentary Cards', 'QR code stand (tested)', 'Printed sign-in sheets as backup']),
+      mk('Studio / table setup — Play B', ['Branded tablecloth + pop-up banner', 'iPad on loop', 'Spin-to-win wheel + prize key' + (am.iv ? ' (free IV boost' : ' (') + ', $50 off Restore, SeroVitals360' + (am.hbot ? ', HBOT' : '') + ', Red Light)', 'Grand prize raffle — Hydrafacial or Red Light package', 'Nutraceutical samples — confirm no conflict with partner retail']),
+      mk('At the event — Play A', ['Pull the group first, never start one-on-one', 'QR is mandatory — no handing cards one by one', 'Run the Standard Script: Greeting · Create Awareness · Position · Engage Personally · Book the Next Step', 'Hand $500 vouchers only in live conversations', 'Take payment on the iPad', 'Never inject offsite']),
+      mk('Same day — close it out', ['Enter every unscanned contact yourself', 'Every booking / payment confirmed in Zenoti', 'Every non-buyer has a next step and follow-up date', '24-hour follow-ups assigned by name', 'Goals and actuals keyed into the tracker', 'Next visit booked before you leave'])
+    ];
+    const goalRows = [['Leads', lg], ['SeroVitals360 paid on site', goals.sv], ['Body Sculpt consults booked', goals.body], ['Services sold on site', goals.svc], ['$ collected', ''], ['Vouchers handed', ''], ['Comp cards handed', ''], ['Center cost', ''], ['Cost per lead', '$8–$15']].map(r => ({ m: r[0], g: r[1] === '' ? '____' : r[1] }));
+    const opt = (list, cur) => list.map(o => Object.assign({}, o, { bd: o.id === cur ? G : '#C9C7C4', bg: o.id === cur ? '#000' : '#fff', fg: o.id === cur ? '#DFBA6C' : '#000' }));
+    const ground = '#FBFAF7';
+    const cardBig = s.cardSize === '3x5';
+    const cc = s.customCard || { service: '', sub: '', badge: '' };
+    const compCards = D.COMP_CARDS.filter(k => !k.hbot || am.hbot).concat(cc.service.trim() ? [{ id: 'custom', service: cc.service.trim(), sub: cc.sub.trim(), badge: (cc.badge.trim() || cc.service.trim().split(/\s+/)[0]).toUpperCase().slice(0, 8) }] : []);
+    const tabsDef = [['kit', 'Outreach Kit'], ['cards', 'Complimentary Cards'], ['check', 'Event Prep Checklist'], ['saved', 'Saved Templates'], ['res', 'Resources']];
+    const primaryHead = primary.length > 60 ? 22 : primary.length > 40 ? 26 : 30;
+    return {
+      centers: D.CENTERS, templates: D.TEMPLATES, centerId: s.centerId, tplId: s.tplId, c, tpl, f, hasTpl, hasCenter, noCenter: !hasCenter, device, legal: D.LEGAL, cardLegal: D.CARD_LEGAL, positioning: D.POSITIONING, positioningShort: 'Hormone Optimization · Medical Weight Loss · Peptide Therapy · Body Sculpting · Aesthetics · Recovery & Immunity', tagline: D.TAGLINE,
+      centerLabel: c0 ? c.display : 'No center selected',
+      tabs: tabsDef.map(t => ({ id: t[0], label: t[1], color: s.tab === t[0] ? '#000' : GD, line: s.tab === t[0] ? G : 'transparent' })),
+      tabKit: s.tab === 'kit', tabCards: s.tab === 'cards', tabCheck: s.tab === 'check', tabSaved: s.tab === 'saved', tabRes: s.tab === 'res',
+      setTab: e => { const v = e.currentTarget.dataset.v; if (v === 'kit' && s.tab !== 'kit') this.setState({ tab: 'kit' }); else if (v === 'kit') this.leaveKit({ tab: 'kit' }); else this.setState({ tab: v }); }, goKit: () => { if (s.tab !== 'kit') this.setState({ tab: 'kit' }); else this.leaveKit({ tab: 'kit' }); }, noop: () => {},
+      savePrompt: !!s.savePrompt, spCenter: s.savePrompt ? (s.savePrompt.center || (c0 ? c.loc : '')) : '', spEvent: s.savePrompt ? s.savePrompt.event : '',
+      onSpCenter: e => this.setState(st => ({ savePrompt: Object.assign({}, st.savePrompt, { center: e.target.value }) })),
+      onSpEvent: e => this.setState(st => ({ savePrompt: Object.assign({}, st.savePrompt, { event: e.target.value }) })),
+      spSave: () => { const sp = s.savePrompt; const center = sp.center || (c0 ? c.loc : ''); const name = (sp.event || tpl.name) + (center ? ' — ' + center : ''); const d = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); this.setState(st => ({ savedLocal: (st.savedLocal || []).concat([{ id: 'local' + Date.now(), name, type: tpl.name, mode: tpl.mode || 'ACTIVE', by: center, created: d, revised: d, history: [] }]), savePrompt: null, viewing: null, tplId: '', dirty: false, tab: sp.next.tab })); window.scrollTo(0, 0); },
+      spDiscard: () => { const sp = s.savePrompt; this.setState({ savePrompt: null, viewing: null, tplId: '', dirty: false, tab: sp.next.tab }); window.scrollTo(0, 0); },
+      spCancel: () => this.setState({ savePrompt: null }),
+      viewingSaved: !!s.viewing, savedName: s.viewing ? s.viewing.name : '', savedBy: s.viewing ? s.viewing.by : '', savedLocked: !!(s.viewing && !s.viewing.mine), savedModal: !!(s.viewing && s.viewing.modal),
+      savedBannerKicker: s.viewing && s.viewing.mine ? 'Editing your saved template' : 'Read-only · another center\u2019s template', savedBannerNote: s.viewing && s.viewing.mine ? 'Changes save to this template.' : 'Duplicate it to build your own version, or exit.',
+      duplicateSaved: () => this.setState(st => ({ viewing: Object.assign({}, st.viewing, { mine: true, modal: false, by: c.loc, name: st.viewing.name + ' \u2014 ' + c.loc }) })),
+      viewSavedOnly: () => this.setState(st => ({ viewing: Object.assign({}, st.viewing, { modal: false }) })),
+      exitSaved: () => this.leaveKit({ tab: 'kit' }),
+      lockedTap: () => this.setState(st => ({ viewing: Object.assign({}, st.viewing, { modal: true }) })),
+      navItems: nav.map(n => ({ no: n[0], label: n[1], href: n[2], color: 'rgba(255,255,255,.85)', op: (!hasTpl && n[0] !== '00') ? .35 : 1, flag: n[0] === '02' && !qrOk ? 'QR' : (n[0] === '07' && !socialOn ? 'OFF' : '') })),
+      gallerySuffix: c0 ? ', ' + c.loc + '?' : '?',
+      gallery: D.TEMPLATES.map(t => ({ id: t.id, name: t.name, get: t.get, mode: t.mode, thumb: this.libFor(t.id)[0] && this.libFor(t.id)[0].id ? "url('assets/photos-thumb/" + this.libFor(t.id)[0].id + ".jpg')" : 'none', border: t.id === s.tplId ? G : 'rgba(0,0,0,.08)', borderW: t.id === s.tplId ? '3px' : '1px', op: hasTpl && t.id !== s.tplId ? .55 : 1, note: t.mode === 'PASSIVE' ? 'Passive — visibility and referrals, not booked appointments' : (t.mode === 'CUSTOM' ? 'Preset builder' : 'Active — booked appointments') })),
+      pickCard: e => this.loadTpl(e.currentTarget.dataset.v), selectTpl: e => this.loadTpl(e.target.value), selectCenter: e => this.setState({ centerId: e.target.value, amenOverride: {} }),
+      amenities: [['hbot', 'HBOT — hyperbaric oxygen'], ['emsculpt', 'EmSculpt NEO®'], ['coolsculpt', 'CoolSculpting®'], ['iv', 'IV Therapy']].map(a => ({ k: a[0], label: a[1], on: !!am[a[0]], flag: s.amenOverride[a[0]] !== undefined ? 'Changed by center' : '', flagColor: s.amenOverride[a[0]] !== undefined ? '#8a3419' : GD })),
+      toggleAmenity: e => { const k = e.target.dataset.k; this.setState(st => ({ amenOverride: Object.assign({}, st.amenOverride, { [k]: !(st.amenOverride[k] !== undefined ? st.amenOverride[k] : (am[k] !== undefined ? am[k] : true)) }) })); },
+      coreServices: core.map(n => ({ k: 'core:' + n, label: n, on: s.amenOverride['core:' + n] !== false })),
+      customServices: (s.customServices || []).map((n, i) => ({ name: n, i })), hasCustomServices: (s.customServices || []).length > 0, newService: s.newService || '',
+      onNewService: e => this.setState({ newService: e.target.value }),
+      addService: () => { const v = (s.newService || '').trim(); if (!v) return; this.setState(st => ({ customServices: (st.customServices || []).concat([v]), newService: '' })); },
+      newServiceKey: e => { if (e.key === 'Enter') { e.preventDefault(); const v = (s.newService || '').trim(); if (!v) return; this.setState(st => ({ customServices: (st.customServices || []).concat([v]), newService: '' })); } },
+      removeService: e => { const i = +e.currentTarget.dataset.i; this.setState(st => ({ customServices: (st.customServices || []).filter((_, j) => j !== i) })); },
+      ivNote: am.iv ? '' : ' Anything naming IV Therapy is hidden.', hbotNote: am.hbot ? '' : ' Anything naming HBOT is hidden.',
+      onField: e => { const t = e.target; this.setF(t.dataset.k, t.type === 'checkbox' ? t.checked : t.value); },
+      qrOk, qrMissing: !qrOk, qrBorder: qrOk ? 'rgba(0,0,0,.3)' : '#8a3419', qrBg: qrOk ? "url('" + (f.qrData ? this.blobUrl(f.qrData) : 'assets/qr-placeholder.svg') + "')" : 'none', qrLabelBox: qrOk ? '' : 'ADD GHL QR', qrLabelColor: qrOk ? GD : '#8a3419', qrNote: qrOk ? (f.qrName ? f.qrName + ' · ' : '') + 'used on every print piece.' : 'Required. Nothing exports without it. PNG, JPG or SVG.', qrBtnBg: qrOk ? '#fff' : '#000', qrBtnFg: qrOk ? '#000' : '#fff', qrBtnLabel: qrOk ? 'Replace QR file' : 'Upload QR file', onQrFile: e => this.onQrFile(e), removeQr: () => this.setState(s => ({ dirty: true, f: Object.assign({}, s.f, { qr: false, qrData: '', qrName: '' }) })), dlOp: qrOk ? 1 : .38,
+      offerA: { on: aOn, bw: aOn ? '2px' : '1px', bc: aOn ? G : 'rgba(0,0,0,.08)' }, offerB: { on: bOn, bw: bOn ? '2px' : '1px', bc: bOn ? G : 'rgba(0,0,0,.08)' },
+      pickOffer: e => { const v = e.currentTarget.dataset.v || e.target.dataset.v; if (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') return; if (e.target.tagName === 'INPUT' && e.target.type === 'checkbox' || e.currentTarget.tagName === 'DIV' && e.target === e.currentTarget) this.setF(v === 'a' ? 'offerA' : 'offerB', v === 'a' ? !aOn : !bOn); },
+      urgOpts, setUrg: e => this.setF('urg', e.target.dataset.v), urgencyLine,
+      pkgWarn: /package/i.test(f.aDetail + f.bDetail) && /(1[1-9]|[2-9]\d)%/.test(f.aDetail + f.bDetail),
+      scanCta: aOn ? 'Scan to enter' : 'Scan to claim', singleOffer: !hasSecond, offerEyebrow: aOn ? 'Enter to win' : 'Everyone gets', offerHeadline: aOn ? sub(f.aDetail) : sub(f.bDetail), p1HeadFz: primaryHead, p1BigFz: (aOn ? sub(f.aDetail) : sub(f.bDetail)).length > 48 ? 34 : (aOn ? sub(f.aDetail) : sub(f.bDetail)).length > 28 ? 42 : 52, hasSecond, secondLabel: 'Everyone gets', secondLine: sub(f.bHead + ' — ' + f.bDetail), badgeText, badgeFz: badgeText.length > 12 ? 15 : 20, bandFz: badgeText.length > 14 ? 40 : 54, offerFigure, figureFz: offerFigure.length > 10 ? 30 : 44,
+      logoPreviewBg: f.logo ? '#000' : '#EFEEEE', logoPreviewFg: f.logo ? '#fff' : '#6b665e', logoPreviewText: f.logo ? (f.partnerName || 'Logo') + ' · bg removed' : (f.partnerName ? f.partnerName.toUpperCase() : 'No logo — name renders in small caps'), logoBtnLabel: f.logo ? '✕ Remove logo' : '+ Upload partner logo', toggleLogo: () => this.setF('logo', !f.logo),
+      treatOpts: opt([{ id: 'auto', label: 'Auto' }, { id: 'color', label: 'Full color' }, { id: 'white', label: 'White' }, { id: 'black', label: 'Black' }], f.treat), setTreat: e => this.setF('treat', e.currentTarget.dataset.v),
+      p1: piece('p1'), p2: piece('p2'), p3: piece('p3'), p4: piece('p4'),
+      pickPiecePhoto: e => setPP(e.currentTarget.dataset.p, { photo: e.currentTarget.dataset.v }),
+      dlPng: e => this.exportAsset(e.currentTarget.dataset.a, 'png'), dlPdf: e => this.exportAsset(e.currentTarget.dataset.a, 'pdf'), exportSave: () => this.exportSave(), restoreSave: e => this.restoreSave(e), exporting: !!s.exporting, exportingLabel: s.exporting || '',
+      onUpload: e => { const file = e.target.files && e.target.files[0]; if (!file) return; const r = new FileReader(); r.onload = ev => this.setState(st => { const ups = (st.uploads || []).concat([ev.target.result]); return { uploads: ups, f: Object.assign({}, st.f, { photo: 'upload:' + (ups.length - 1), focusX: 50, focusY: 50, zoom: 100 }) }; }); r.readAsDataURL(file); e.target.value = ''; },
+      onPieceText: e => { const t = e.target; setPP(t.dataset.p, { [t.dataset.k]: t.value }); }, setPieceOpt: e => { const d = e.currentTarget.dataset; setPP(d.p, { [d.k]: d.v }); },
+      onPieceField: e => { const t = e.target; setPP(t.dataset.p, { [t.dataset.k]: t.type === 'checkbox' ? t.checked : +t.value }); },
+      resetPiece: e => { const k = e.currentTarget.dataset.p; this.setState(st => ({ pp: Object.assign({}, st.pp, { [k]: { inhouse: !!(st.pp[k] && st.pp[k].inhouse) } }) })); },
+      library: lib, pickPhoto: e => this.setF('photo', e.currentTarget.dataset.v), photoCss, photoPos,
+      badgeOpts: opt([{ id: 'hex', label: '1 · Gold headline' }, { id: 'band', label: '2 · Black price band' }, { id: 'photo', label: '3 · Full-bleed photo' }], s.badge), setBadge: e => this.setState({ badge: e.currentTarget.dataset.v }), badgeHex: s.badge === 'hex', badgeBand: s.badge === 'band', badgePhoto: s.badge === 'photo',
+      ground, partnerLine, whenLine, two: [1, 2], four: [1, 2, 3, 4], groups: D.SERVICE_GROUPS.map((g, gi, arr) => ({ name: g.name, list: g.items.concat(gi === arr.length - 1 ? (s.customServices || []) : []).filter(i => !coreOff.some(o => i.toLowerCase().indexOf(o.replace(/®|\s*&.*$/g, '').toLowerCase().slice(0, 9)) === 0) && (am.hbot || !/Hyperbaric/.test(i)) && (am.iv || !/IV Therapy/.test(i))).join(' · ') })),
+      p4Use: ({ mealprep: 'bag insert', golf: 'pro shop counter card', salons: 'salon station card', apartments: 'move-in insert' })[s.tplId] || 'counter card',
+      socialOn, socialOff: !socialOn, socialOpacity: socialOn ? 1 : .45, caption,
+      extras: (tpl.extras || []).map(sub), hasInCenter: ['realestate', 'bridal'].includes(s.tplId),
+      cardW: 336, cardH: 202, cardScale: .4667, cardSizeLabel: '3.5×2 in business card', sheetLabel: '10-up sheet', cutLines: !!s.cutLines, cutSuffix: s.cutLines ? ' + cut lines' : '', toggleCutLines: () => this.setState(st => ({ cutLines: !st.cutLines })), compCards, cc, ccNote: cc.service.trim() ? 'Your card is live in the grid — download it there. Same layout, legal line and hexagon; only the words are yours.' : 'Type a service name and your card appears in the grid with its own download button.', onCustomCard: e => { const k = e.target.dataset.k, v = e.target.value; this.setState(st => ({ customCard: Object.assign({ service: '', sub: '', badge: '' }, st.customCard, { [k]: v }) })); }, hbotHidden: !am.hbot,
+      eventTitle: f.eventName ? f.eventName + ' · ' + this.fmtDate(f.eventDate) : 'Set the event in 04', goals, checklist, toggleCheck: e => { const k = e.target.dataset.k; this.setState(st => ({ checks: Object.assign({}, st.checks, { [k]: !st.checks[k] }) })); }, goalRows,
+      saved: (s.savedLocal || []).concat(D.SAVED_TEMPLATES),
+      openSaved: e => { const t = (s.savedLocal || []).concat(D.SAVED_TEMPLATES).find(x => x.id === e.currentTarget.dataset.v); if (!t) return; const mine = c0 && t.by === c0.loc; this.setState({ tab: 'kit', tplId: 'custom', viewing: { id: t.id, name: t.name, by: t.by, mine, modal: !mine } }); window.scrollTo(0, 0); },
+      dupSaved: e => { const t = D.SAVED_TEMPLATES.find(x => x.id === e.currentTarget.dataset.v); if (!t) return; this.setState({ tab: 'kit', tplId: 'custom', viewing: { id: t.id, name: t.name + ' \u2014 ' + c.loc, by: c.loc, mine: true, modal: false } }); window.scrollTo(0, 0); },
+      resources: [
+        { name: 'In-Center Event Kit', href: 'https://serotonin-in-center-events.netlify.app/', note: 'After Caravan, bridesmaid nights and every in-center event — invitations, emails, SMS.', tag: 'Sister kit' },
+        { name: 'Mirror cling — $400 OFF Hair Restoration for Men', href: 'https://serotoninstore.com/product_info.php?cPath=3_48&products_id=624', note: 'SRC-SVCLING-V2 · $1.95 each, 7-day production. Still carries the old lock-up.', tag: 'Store' },
+        { name: 'Mirror cling — $50 OFF Facial Balancing & Hydrafacial', href: 'https://serotoninstore.com/product_info.php?cPath=50&products_id=636', note: '$1.95 each, 100 minimum, 7-day production. Still carries the old lock-up.', tag: 'Store' },
+        { name: 'Serotonin store — HBOT Referral Pad', href: 'https://serotoninstore.com/product_info.php?cPath=3_8&products_id=494', note: '10 / 25 / 50 / 100 / 200 qty — $28.44 down to $6.52 each. HBOT centers only.', tag: 'Store' },
+        { name: 'Operations Portal (SeroConnect)', href: 'https://serotonincenters.franconnect.net/', note: 'Start Here › Connect2Close – Community Outreach. Lunch & Learn scripts: search "Lunch and Learn".', tag: 'Portal' },
+        { name: 'Connect2Close Playbook', href: 'https://serotonincenters.franconnect.net/fc/skyCopyUrl.jsp?isDownloadable=Y&UploadedOn=L&documentNo=an--vq-oraoma&user_no=-lor-lrz-z-n-r', note: 'The complete field guide — 11 partner playbooks, the Standard Script, Zenoti blocks and the tracker. Always the current version, on SeroConnect.', tag: 'SeroConnect' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+/* Serotonin Centers — semantic aliases. Reach for these first; the base tokens in
+   colors.css / typography.css are the raw palette. */
+:root{
+  /* Text */
+  --text-heading:var(--black);
+  --text-heading-on-dark:var(--gold-primary);
+  --text-body:var(--black);
+  --text-body-on-dark:var(--white);
+  --text-muted:var(--gold-deep);
+  --text-gold-on-light:var(--gold-deep);   /* NEVER --gold-primary at body size on white */
+  --text-gold-on-dark:var(--gold-light);
+  --text-eyebrow:var(--gold-deep);
+  --text-eyebrow-on-dark:var(--white);
+  --text-price:var(--gold-light);
+  --text-strike:var(--grey-light);
+
+  /* Surfaces */
+  --surface-page:var(--white);
+  --surface-page-warm:var(--grey-light);
+  --surface-card:var(--grey-card);
+  --surface-dark:var(--black);
+  --surface-band:var(--black);
+  --surface-field:var(--grey-light);
+  --surface-plate:var(--white);            /* the white plate the logo always sits on */
+
+  /* Lines */
+  --divider:var(--grey-light); /* @kind color */
+  --rule-accent:var(--gold-primary); /* @kind color */
+
+  /* Buttons (tokens.json component.button) */
+  --btn-primary-bg:var(--gradient-brand); /* @kind color */
+  --btn-primary-fg:var(--white);
+  --btn-secondary-border:var(--gold-primary);
+  --btn-secondary-fg:var(--gold-primary);
+  --btn-on-light-bg:var(--black);
+  --btn-on-light-fg:var(--gold-light);
+  --btn-height:var(--tap-min); /* @kind spacing */
+  --btn-font:var(--font-offer); /* @kind font */
+  --btn-track:var(--track-eyebrow); /* @kind other */
+
+  /* Bands (tokens.json component.band / priceBand) */
+  --band-bg:var(--black);
+  --band-headline:var(--gold-primary);
+  --band-kicker:var(--white);
+  --band-rule:var(--gold-primary);
+  --price-band-bg:var(--black);
+  --price-band-price:var(--gold-light);
+  --price-band-strike:var(--grey-light);
+
+  /* Type roles */
+  --type-display:var(--weight-light) var(--size-display)/var(--leading-display) var(--font-display); /* @kind font */
+  --type-section-head:var(--weight-light) var(--size-section-head)/var(--leading-head) var(--font-display); /* @kind font */
+  --type-page-head:var(--weight-light) var(--size-page-head)/var(--leading-head) var(--font-display); /* @kind font */
+  --type-subhead:var(--weight-book) var(--size-subhead)/1.35 var(--font-body); /* @kind font */
+  --type-body:var(--weight-book) var(--size-body)/var(--leading-body) var(--font-body); /* @kind font */
+  --type-caption:var(--weight-book) var(--size-caption)/1.45 var(--font-body); /* @kind font */
+  --type-eyebrow:var(--weight-bold) var(--size-eyebrow)/1.2 var(--font-offer); /* @kind font */
+  --type-price:var(--weight-bold) var(--size-price)/1 var(--font-offer);
+}
+a{color:var(--gold-deep);text-decoration:none;border-bottom:1px solid var(--gold-primary-a24);transition:color var(--dur-base) var(--ease-standard),border-color var(--dur-base) var(--ease-standard)}
+a:hover{color:var(--gold-primary);border-bottom-color:var(--gold-primary)}

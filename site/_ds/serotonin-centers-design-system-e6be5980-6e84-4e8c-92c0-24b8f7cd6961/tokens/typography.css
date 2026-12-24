@@ -1,0 +1,46 @@
+/* Serotonin Centers — typography. Gotham only (Chakra Petch is RETIRED, DESIGN.md §0.1).
+   Sizes below are the screen/px reading of the print scale in DESIGN.md §3.3. */
+:root{
+  --font-display:"Gotham","Jost","Montserrat","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Gotham","Jost","Montserrat","Helvetica Neue",Arial,sans-serif;
+  --font-offer:"Gotham","Jost","Montserrat","Helvetica Neue",Arial,sans-serif;
+  --font-script:"Brotherland",cursive;
+  --font-web-display:"Tenor Sans","Gotham",Georgia,serif;
+  --font-web-body:"Jost","Montserrat",Arial,sans-serif;
+  --font-email:"Gotham","Montserrat","Helvetica Neue",Arial,sans-serif;
+
+  --weight-light:300;
+  --weight-book:400;
+  --weight-bold:700;
+
+  --track-headline-caps:0.08em;
+  --track-headline-caps-tight:0.06em;
+  --track-headline-caps-wide:0.10em;
+  --track-eyebrow:0.14em;
+  --track-eyebrow-wide:0.18em;
+  --track-web-display:0.18em;
+  --track-body:0.01em;
+
+  /* Screen scale */
+  --size-display:88px;
+  --size-display-sm:60px;
+  --size-section-head:40px;
+  --size-page-head:26px;
+  --size-subhead:19px;
+  --size-body:16px;
+  --size-body-sm:14px;
+  --size-caption:12px;
+  --size-eyebrow:11px;
+  --size-eyebrow-sm:10px;
+  --size-price:56px;
+  --size-price-sm:44px;
+
+  /* Print minimums (DESIGN.md §3.1 — audience skews 40–65) */
+  --size-print-body-min:11pt;
+  --size-print-body:16pt;
+
+  --leading-display:1.05;
+  --leading-head:1.12;
+  --leading-body:1.5;
+  --leading-body-email:1.6;
+}

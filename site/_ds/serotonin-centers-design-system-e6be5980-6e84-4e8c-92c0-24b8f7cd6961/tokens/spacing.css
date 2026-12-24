@@ -1,0 +1,42 @@
+/* Serotonin Centers — spacing, canvases and print geometry. 8px base unit. */
+:root{
+  --unit:8px;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:24px;
+  --space-6:32px;
+  --space-7:48px;
+  --space-8:64px;
+  --space-9:96px;
+  --space-10:128px;
+
+  /* Generous margins are a brand signal — restraint reads as premium */
+  --gutter-page:48px;
+  --gutter-page-wide:96px;
+  --gutter-card:26px;
+
+  --tap-min:48px; /* @kind spacing */               /* bulletproof button height, email + web */
+  --rule-hairline:1px; /* @kind spacing */
+  --rule-medium:2px; /* @kind spacing */
+  --ladder-width:38px; /* @kind spacing */          /* vertical gold stripe ladder */
+
+  /* Print (DESIGN.md §11) */
+  --print-bleed:0.125in; /* @kind spacing */
+  --print-safe:0.25in; /* @kind spacing */
+  --flyer-safe:0.375in; /* @kind spacing */
+  --logo-clear-space:1em; /* @kind spacing */       /* = one molecule-symbol height; set per lockup */
+  --logo-min-width-print:1.25in; /* @kind spacing */
+  --logo-min-width-screen:120px; /* @kind spacing */
+
+  /* Canvases */
+  --canvas-flyer-w:8.5in; /* @kind spacing */   --canvas-flyer-h:11in; /* @kind spacing */
+  --canvas-mailer-6x11-w:6in; /* @kind spacing */  --canvas-mailer-6x11-h:11in; /* @kind spacing */
+  --canvas-mailer-85x55-w:8.5in; /* @kind spacing */ --canvas-mailer-85x55-h:5.5in; /* @kind spacing */
+  --canvas-email-w:600px; /* @kind spacing */
+  --canvas-email-header-w:1200px; /* @kind spacing */ --canvas-email-header-h:600px;
+  --canvas-ig-feed:1080px; /* @kind spacing */
+  --canvas-ig-story-w:1080px; /* @kind spacing */ --canvas-ig-story-h:1920px;
+  --canvas-slide-w:1280px; /* @kind spacing */ --canvas-slide-h:720px;
+}

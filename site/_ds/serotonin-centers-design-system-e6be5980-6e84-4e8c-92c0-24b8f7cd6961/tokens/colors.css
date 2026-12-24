@@ -1,0 +1,27 @@
+/* Serotonin Centers — colour. The palette is CLOSED (DESIGN.md §0.4): three golds,
+   one warm grey (+ a lifted card tint), black, white, and the two named gradients.
+   No accent hues, ever. Verified against Brand Book 2024 p.11. */
+:root{
+  --gold-primary:#B69141;
+  --gold-light:#DFBA6C;
+  --gold-deep:#856C3B;
+  --grey-light:#E5E4E4;
+  --grey-card:#EFEEEE;
+  --black:#000000;
+  --white:#FFFFFF;
+
+  /* Named brand gradients — brand elements, not decoration (Brand Book p.13–14) */
+  --gradient-brand:linear-gradient(90deg,#000000 0%,#B69141 100%); /* @kind color */
+  --gradient-brand-vertical:linear-gradient(180deg,#000000 0%,#B69141 100%); /* @kind color */
+  --gradient-gold:linear-gradient(90deg,#DFBA6C 0%,#856C3B 100%); /* @kind color */
+  --gradient-gold-foil:linear-gradient(135deg,#856C3B 0%,#DFBA6C 42%,#B69141 70%,#856C3B 100%); /* @kind color */
+
+  /* Transparency — only ever black or gold at reduced alpha; never a new hue */
+  --gold-primary-a12:rgba(182,145,65,.12);
+  --gold-primary-a24:rgba(182,145,65,.24);
+  --gold-light-a25:rgba(223,186,108,.25);
+  --black-a08:rgba(0,0,0,.08);
+  --black-a55:rgba(0,0,0,.55);
+  --black-a80:rgba(0,0,0,.8);
+  --white-a70:rgba(255,255,255,.7);
+}
